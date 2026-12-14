@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>MovieApp Admin</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: sans-serif;
+      max-width: 480px;
+      margin: auto;
+      padding: 16px;
+      background: #111827;
+      color: #f9fafb;
+    }
+    h2 { margin: 8px 0 18px; }
+    input, textarea, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 4px 0;
+      font: inherit;
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+    }
+    input, textarea { background: #1f2937; color: #fff; }
+    textarea { min-height: 88px; resize: vertical; }
+    button {
+      border: 0;
+      background: #2563eb;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { opacity: .8; }
+    .secondary { background: #4b5563; }
+    .danger { background: #b91c1c; }
+    .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+    .row img { width: 48px; height: 72px; object-fit: cover; border-radius: 5px; background: #374151; }
+    .row span { flex: 1; overflow-wrap: anywhere; }
+    .row button { width: auto; min-width: 54px; padding: 9px; }
+    #msg { min-height: 22px; color: #fbbf24; margin: 10px 0; overflow-wrap: anywhere; }
+    #panel, #login { background: #1f2937; padding: 16px; border-radius: 12px; }
+    #list { margin-top: 16px; }
+    .hint { color: #9ca3af; font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h2>MovieApp Admin</h2>
+
+  <section id="login">
+    <h3>အကောင့်ဝင်ရန်</h3>
+    <input id="email" type="email" placeholder="အီးမေးလ်" autocomplete="username">
+    <input id="pass" type="password" placeholder="စကားဝှက်" autocomplete="current-password">
+    <button id="signin" type="button">ဝင်မည်</button>
+  </section>
+
+  <section id="panel" hidden>
+    <h3>ရုပ်ရှင်အသစ် / ပြင်ဆင်ရန်</h3>
+    <input id="title" type="text" placeholder="ရုပ်ရှင်အမည်">
+    <textarea id="desc" placeholder="အကြောင်းအရာ"></textarea>
+    <input id="poster" type="url" placeholder="Poster Image URL">
+    <input id="video" type="url" placeholder="Video URL">
+    <div class="row">
+      <button id="save" type="button">သိမ်းမည်</button>
+      <button id="clear" class="secondary" type="button">ဖောင်ရှင်းမည်</button>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <h3>ရုပ်ရှင်စာရင်း</h3>
+    <div id="list"></div>
+  </section>
+
+  <script>
+    // Firebase မှ ရယူထားသော Web API Key နှင့် Realtime Database URL
+    const API_KEY = "AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
+    const DB = "https://apyartv-131fa-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const $ = id => document.getElementById(id);
+    const fields = ["title", "desc", "poster", "video"];
+    let token = "", editing = "";
+
+    const say = t => $("msg").textContent = t;
+
+    async function request(url, method = "GET", body) {
+      const r = await fetch(url, {
+        method,
+        headers: body ? { "Content-Type": "application/json" } : {},
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const d = r.status === 204 ? null : await r.json();
+      if (!r.ok) throw new Error(d?.error?.message || d?.error || r.status);
+      return d;
+    }
+
+    const path = id => `${DB}/movies${id ? "/" + encodeURIComponent(id) : ""}.json?auth=${encodeURIComponent(token)}`;
+
+    function reset() {
+      editing = "";
+      fields.forEach(f => $(f).value = "");
+      $("save").textContent = "သိမ်းမည်";
+    }
+
+    async function load() {
+      const data = await request(`${DB}/movies.json?auth=${encodeURIComponent(token)}`) || {};
+      $("list").textContent = "";
+
+      for (const [id, m] of Object.entries(data)) {
+        const row = document.createElement("div");
+        row.className = "row";
+
+        const img = document.createElement("img");
+        img.src = m.poster || "";
+        img.alt = m.title ? `${m.title} poster` : "Poster";
+        img.onerror = () => { img.style.visibility = "hidden"; };
+
+        const name = document.createElement("span");
+        name.textContent = m.title || "(အမည်မရှိ)";
+
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "ပြင်";
+        edit.onclick = () => {
+          editing = id;
+          fields.forEach(f => $(f).value = m[f] || "");
+          $("save").textContent = "ပြင်ဆင်သိမ်းမည်";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "danger";
+        del.textContent = "ဖျက်";
+        del.onclick = () => {
+          if (del.dataset.confirm !== "yes") {
+            del.dataset.confirm = "yes";
+            del.textContent = "သေချာလား";
+            return;
+          }
+          run(async () => {
+            await request(path(id), "DELETE");
+            if (editing === id) reset();
+            await load();
+            say("ဖျက်ပြီးပါပြီ");
+          });
+        };
+
+        row.append(img, name, edit, del);
+        $("list").append(row);
+      }
+    }
+
+    async function run(job) {
+      try {
+        say("ခဏစောင့်ပါ...");
+        await job();
+      } catch (e) {
+        say("မအောင်မြင်ပါ: " + e.message);
+      }
+    }
+
+    $("signin").onclick = () => run(async () => {
+      const d = await request(
+        "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(API_KEY),
+        "POST",
+        {
+          email: $("email").value.trim(),
+          password: $("pass").value,
+          returnSecureToken: true
+        }
+      );
+      token = d.idToken;
+      $("login").hidden = true;
+      $("panel").hidden = false;
+      await load();
+      say("");
+    });
+
+    $("save").onclick = () => run(async () => {
+      const m = {};
+      fields.forEach(f => m[f] = $(f).value.trim());
+      if (!m.title) return say("ရုပ်ရှင်အမည် ထည့်ပါ");
+      if (!m.poster) return say("Poster URL ထည့်ပါ");
+      if (!m.video) return say("Video URL ထည့်ပါ");
+
+      await request(path(editing), editing ? "PUT" : "POST", m);
+      reset();
+      await load();
+      say("သိမ်းပြီးပါပြီ");
+    });
+
+    $("clear").onclick = () => {
+      reset();
+      say("ဖောင်ရှင်းပြီးပါပြီ");
+    };
+  </script>
+</body>
+</html>
