@@ -47,6 +47,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 "use strict";
 /* Firebase Console > Project settings > General > Web API Key */
 const API_KEY="AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
+const ADMIN_UID="Jx8UN7RD0iTcR8jb5Y6eDFzB4rE2"; // ခွင့်ပြုထားသော Admin User UID
 const DB="https://apyartv-131fa-default-rtdb.asia-southeast1.firebasedatabase.app"; // နောက်ဆုံး / မထည့်ပါနှင့်
 const $=id=>document.getElementById(id), fields=["title","genre","year","duration","poster","banner","video","desc"];
 let token="",editing="",cache={};
@@ -58,7 +59,7 @@ async function req(url,method="GET",body){const o={method,headers:{}};if(body!==
 function previews(){const p=$("poster").value.trim(),b=$("banner").value.trim();$("posterPreview").src=p;$("bannerPreview").src=b||p}
 function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
 function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"})}
-async function login(){try{config();if(!$("email").value.trim()||!$("password").value)throw Error("အီးမေးလ်နဲ့ စကားဝှက် ဖြည့်ပါ။");$("loginBtn").disabled=true;const d=await req("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),"POST",{email:$("email").value.trim(),password:$("password").value,returnSecureToken:true});token=d.idToken;$("loginCard").classList.add("hidden");$("admin").classList.remove("hidden");$("connection").textContent="Firebase ချိတ်ဆက်ပြီး";await load()}catch(e){msg("loginMsg","ဝင်မရပါ: "+e.message,"err")}finally{$("loginBtn").disabled=false}}
+async function login(){try{config();if(!$("email").value.trim()||!$("password").value)throw Error("အီးမေးလ်နဲ့ စကားဝှက် ဖြည့်ပါ။");$("loginBtn").disabled=true;const d=await req("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),"POST",{email:$("email").value.trim(),password:$("password").value,returnSecureToken:true});if(d.localId!==ADMIN_UID)throw Error("ဒီအကောင့်မှာ Admin ခွင့်ပြုချက်မရှိပါ။");token=d.idToken;$("loginCard").classList.add("hidden");$("admin").classList.remove("hidden");$("connection").textContent="Firebase ချိတ်ဆက်ပြီး";await load()}catch(e){msg("loginMsg","ဝင်မရပါ: "+e.message,"err")}finally{$("loginBtn").disabled=false}}
 async function load(){try{$("list").innerHTML='<div class="empty">ရယူနေသည်...</div>';cache=await req(db())||{};render();stats()}catch(e){msg("formMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")} }
 function stats(){const a=Object.values(cache);$("total").textContent=a.length;$("videos").textContent=a.filter(x=>x?.video).length;$("posters").textContent=a.filter(x=>x?.poster).length}
 function render(){const host=$("list");host.textContent="";const q=$("search").value.toLowerCase().trim(),items=Object.entries(cache).filter(([,m])=>(m.title||"").toLowerCase().includes(q));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="ရုပ်ရှင်မရှိပါ။";host.append(e);return}
