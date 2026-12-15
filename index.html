@@ -96,6 +96,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 const API_KEY="AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
 const ADMIN_UID="Jx8UN7RD0iTcR8jb5Y6eDFzB4rE2"; // ခွင့်ပြုထားသော Admin User UID
 const DB="https://apyartv-131fa-default-rtdb.asia-southeast1.firebasedatabase.app"; // နောက်ဆုံး / မထည့်ပါနှင့်
+const FCM_SEND_URL="https://asia-southeast1-apyartv-131fa.cloudfunctions.net/sendNotification"; // Cloud Function URL
 const $=id=>document.getElementById(id), fields=["title","rating","poster","banner","video","desc"];
 let token="",editing="",cache={};
 function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="status "+kind}
@@ -211,7 +212,28 @@ $("upClear").onclick=async()=>{if(!await askConfirm("Update သတိပေး�
 let ntCache={};
 async function loadNt(){try{ntCache=await req(cdb("notifications"))||{};renderNt()}catch(e){msg("ntMsg","စာရင်းဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ notifications ထည့်ထားပါသလား)","err")}}
 function renderNt(){const host=$("ntList");host.textContent="";const items=Object.entries(ntCache).sort((a,b)=>(b[1].created_at||0)-(a[1].created_at||0)).slice(0,15);items.forEach(([id,n])=>{const row=document.createElement("div");row.className="movie";const info=document.createElement("div");info.className="info";const t=document.createElement("b");t.textContent=n.title||"";const s=document.createElement("small");s.textContent=new Date(n.created_at||0).toLocaleString()+" · "+(n.body||"");info.append(t,s);const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=async()=>{try{await req(cdb("notifications/"+encodeURIComponent(id)),"DELETE");await loadNt()}catch(e){msg("ntMsg","ဖျက်မရပါ: "+e.message,"err")}};row.append(info,del);host.append(row)})}
-$("ntSend").onclick=async()=>{try{const title=$("ntTitle").value.trim(),body=$("ntBody").value.trim(),link=$("ntLink").value.trim();if(!title||!body)throw Error("ခေါင်းစဉ်နဲ့ စာသား ထည့်ပါ။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("ntSend").disabled=true;await req(cdb("notifications/"+newId()),"PUT",{title,body,link,created_at:Date.now()});$("ntTitle").value="";$("ntBody").value="";$("ntLink").value="";msg("ntMsg","ပို့ပြီးပါပြီ။ ၁၅ မိနစ်အတွင်း ဖုန်းတွေမှာ ပေါ်ပါမယ်။","ok");await loadNt()}catch(e){msg("ntMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("ntSend").disabled=false}};
+$("ntSend").onclick=async()=>{
+  try{
+    const title=$("ntTitle").value.trim(),body=$("ntBody").value.trim(),link=$("ntLink").value.trim();
+    if(!title||!body)throw Error("ခေါင်းစဉ်နဲ့ စာသား ထည့်ပါ။");
+    if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");
+    if(!token)throw Error("Admin အကောင့်ဖြင့် ပြန်ဝင်ပါ။");
+    if(!FCM_SEND_URL||FCM_SEND_URL.includes("YOUR_"))throw Error("FCM_SEND_URL ကို Cloud Function URL ဖြင့် ဖြည့်ပါ။");
+    $("ntSend").disabled=true;
+    msg("ntMsg","FCM မှတစ်ဆင့် ပို့နေသည်...","");
+    const response=await fetch(FCM_SEND_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify({title,body,link})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw Error(result.error||("FCM ပို့မရပါ (HTTP "+response.status+")"));
+    $("ntTitle").value="";$("ntBody").value="";$("ntLink").value="";
+    msg("ntMsg","FCM Push Notification ပို့ပြီးပါပြီ။ Message ID: "+(result.messageId||"OK"),"ok");
+    await loadNt();
+  }catch(e){msg("ntMsg","မအောင်မြင်ပါ: "+(e?.message||String(e)),"err")}
+  finally{$("ntSend").disabled=false}
+};
 
 /* Clean admin workspace: show one management area at a time. */
 function selectAdminTab(name){
