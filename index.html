@@ -13,7 +13,7 @@ h1{font-size:21px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}.sub{font-siz
 label{display:block;font-size:13px;margin:12px 0 6px;color:#ddd}input,textarea,select,button{font:inherit}
 input,textarea,select{width:100%;border:1px solid #383838;background:#0b0b0b;color:white;border-radius:10px;padding:12px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--red)}textarea{min-height:78px;resize:vertical}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.full{grid-column:1/-1}.dur{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
 button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--red);color:white;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px solid #444}.danger{background:#76141a}.ghost{background:transparent;border:1px solid #555}
 .actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}.small{padding:7px 10px;font-size:12px}
@@ -33,10 +33,16 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 <main id="admin" class="hidden">
 <div class="stats"><div class="stat"><b id="total">0</b><span>ရုပ်ရှင်စုစုပေါင်း</span></div><div class="stat"><b id="videos">0</b><span>Video URL ပါ</span></div><div class="stat"><b id="posters">0</b><span>Poster ပါ</span></div></div>
 <section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နဲ့ ကိုက်ညီသော Data Fields ဖြစ်ပါတယ်။</p>
-<div class="grid"><div><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား</label><input id="genre" placeholder="Action, Drama..."></div><div><label>ခုနှစ်</label><input id="year" placeholder="2026"></div><div><label>ကြာချိန်</label><input id="duration" placeholder="1 နာရီ 45 မိနစ်"></div><div><label>နိုင်ငံ (App menu အတွက်)</label><select id="country"><option value="">-</option><option>Myanmar</option><option>Japan</option><option>Thailand</option><option>Other</option></select></div><div><label>Type</label><select id="type"><option value="movie">Movie</option><option value="series">Series</option><option value="reel">Reel (Reels menu)</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
+<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option>Myanmar Movie</option><option>Japanese Movie</option><option>Thai Movie</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
+<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
+<div class="actions" style="margin-top:8px"><button class="secondary small" id="detectBtn" type="button">🔍 Video စစ်ပြီး ကြာချိန်/Reel အလိုအလျောက်ဖြည့်မည်</button></div>
+<label>ကြာချိန် (ရွေးပါ — Video ထည့်ရင် အလိုလို ဖြည့်ပေးမယ်)</label>
+<div class="dur"><select id="dh"></select><span>နာရီ</span><select id="dm"></select><span>မိနစ်</span><select id="ds"></select><span>စက္ကန့်</span></div>
+<label>Type (Movie / Reel)</label><select id="typeSel"><option value="auto">Auto (5 မိနစ်အောက် သို့ 9:16 = Reel)</option><option value="movie">Movie အဖြစ်သာ သတ်မှတ်</option><option value="reel">Reel အဖြစ်သာ သတ်မှတ်</option></select>
+<div id="detectInfo" class="status">Video URL ထည့်ပါ။ Type: —</div>
+<div class="sub" style="margin-top:10px">ခုနှစ်: <b id="yearInfo"></b> (တင်သည့်နေ့ရက်အတိုင်း အလိုအလျောက်)</div>
 <label>Poster Image URL (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg">
 <label>Banner Image URL (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg">
-<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
 <label>ရုပ်ရှင်အကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
 <div class="previews"><div class="pv"><img id="posterPreview" class="poster" alt="Poster Preview"><small>Poster · 9:16</small></div><div class="pv"><img id="bannerPreview" class="banner" alt="Banner Preview"><small>Banner · 16:9</small></div></div>
 <div class="actions"><button id="saveBtn">သိမ်းမည်</button><button class="secondary" id="clearBtn">ဖောင်ရှင်းမည်</button></div><div id="formMsg" class="status hidden"></div></section>
@@ -49,7 +55,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 const API_KEY="AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
 const ADMIN_UID="Jx8UN7RD0iTcR8jb5Y6eDFzB4rE2"; // ခွင့်ပြုထားသော Admin User UID
 const DB="https://apyartv-131fa-default-rtdb.asia-southeast1.firebasedatabase.app"; // နောက်ဆုံး / မထည့်ပါနှင့်
-const $=id=>document.getElementById(id), fields=["title","genre","year","duration","country","type","rating","poster","banner","video","desc"];
+const $=id=>document.getElementById(id), fields=["title","rating","poster","banner","video","desc"];
 let token="",editing="",cache={};
 function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="status "+kind}
 function hide(id){$(id).classList.add("hidden")}
@@ -57,8 +63,37 @@ function config(){if(API_KEY.includes("PASTE_")||!API_KEY.trim())throw Error("Fi
 function db(id=""){return DB+"/movies"+(id?"/"+encodeURIComponent(id):"")+".json?auth="+encodeURIComponent(token)}
 async function req(url,method="GET",body){const o={method,headers:{}};if(body!==undefined){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}const r=await fetch(url,o),t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.error?.message||d?.error||"HTTP "+r.status);return d}
 function previews(){const p=$("poster").value.trim(),b=$("banner").value.trim();$("posterPreview").src=p;$("bannerPreview").src=b||p}
-function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("type").value="movie";$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
-function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");$("type").value=m.type||"movie";$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"})}
+const COUNTRY={"Myanmar Movie":"Myanmar","Japanese Movie":"Japan","Thai Movie":"Thailand"};
+let det={dur:0,w:0,h:0,ok:false};
+function fillSel(id,max){const e=$(id);for(let i=0;i<=max;i++){const o=document.createElement("option");o.value=i;o.textContent=String(i).padStart(2,"0");e.append(o)}}
+fillSel("dh",23);fillSel("dm",59);fillSel("ds",59);
+function getSec(){return (+$("dh").value)*3600+(+$("dm").value)*60+(+$("ds").value)}
+function setSec(t){t=Math.max(0,Math.round(t));$("dh").value=Math.min(23,Math.floor(t/3600));$("dm").value=Math.floor(t%3600/60);$("ds").value=t%60}
+function durText(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return [h&&h+"h",m&&m+"m",(!h&&s||(!h&&!m))&&s+"s"].filter(Boolean).join(" ")}
+function decide(sec,w,h,known){
+  /* Reel = 5 မိနစ်အောက် (300s) သို့မဟုတ် ဒေါင်လိုက် 9:16 */
+  const short=sec>0&&sec<300, portrait=w>0&&h>0&&(w/h)<=0.65;
+  if(short||portrait)return{type:"reel",why:[short?"5 မိနစ်အောက်":"",portrait?"9:16 ဒေါင်လိုက်":""].filter(Boolean).join(" + ")};
+  if(known||sec>0)return{type:"movie",why:"5 မိနစ်အထက်နှင့် အလျားလိုက်"};
+  return null}
+function effType(){const sel=$("typeSel").value;if(sel!=="auto")return sel;const d=decide(getSec(),det.w,det.h,det.ok);if(d)return d.type;const old=editing&&cache[editing]&&cache[editing].type;return old==="reel"?"reel":"movie"}
+function showInfo(){const sel=$("typeSel").value,e=$("detectInfo");let t;
+  if(sel!=="auto"){t="Type: "+(sel==="reel"?"🎞 Reel":"🎬 Movie")+" (ကိုယ်တိုင်ရွေးထား)";e.className="status ok"}
+  else{const d=decide(getSec(),det.w,det.h,det.ok);if(d){t="Auto Type: "+(d.type==="reel"?"🎞 Reel":"🎬 Movie")+" — "+d.why+(det.w?" ("+det.w+"×"+det.h+")":"");e.className="status ok"}else{t="Auto-detect မရပါ (Link ဖတ်မရ) — ကြာချိန်ကို ရွေးပြီး Type ကို ကိုယ်တိုင်ရွေးပါ။ လက်ရှိ: Movie";e.className="status err"}}
+  e.textContent=t}
+function detect(){
+  const url=$("video").value.trim();det={dur:0,w:0,h:0,ok:false};
+  if(!/^https?:\/\//i.test(url)){showInfo();return Promise.resolve()}
+  $("detectInfo").className="status";$("detectInfo").textContent="Video ကို စစ်နေသည်...";
+  return new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;
+    const done=ok=>{clearTimeout(tm);v.removeAttribute("src");v.load();if(ok){det={dur:v.duration||0,w:v.videoWidth,h:v.videoHeight,ok:true}}res()};
+    const tm=setTimeout(()=>done(false),15000);
+    v.onloadedmetadata=()=>{const d=v.duration,w=v.videoWidth,h=v.videoHeight;clearTimeout(tm);det={dur:isFinite(d)?d:0,w,h,ok:true};if(det.dur>0)setSec(det.dur);v.removeAttribute("src");v.load();showInfo();res()};
+    v.onerror=()=>{clearTimeout(tm);det={dur:0,w:0,h:0,ok:false};showInfo();res()};
+    v.src=url})}
+function setYear(){const c=editing&&cache[editing]&&cache[editing].created_at;$("yearInfo").textContent=new Date(c||Date.now()).getFullYear()}
+function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("cat").value="";setSec(0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
+function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");const g=m.genre||"";$("cat").value=COUNTRY[g]?g:"";setSec(m.duration_sec||0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"});if(m.video)detect()}
 async function login(){
   const btn=$("loginBtn");
   try{
@@ -76,9 +111,19 @@ async function login(){
 async function load(){try{$("list").innerHTML='<div class="empty">ရယူနေသည်...</div>';cache=await req(db())||{};render();stats()}catch(e){msg("formMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")} }
 function stats(){const a=Object.values(cache);$("total").textContent=a.length;$("videos").textContent=a.filter(x=>x?.video).length;$("posters").textContent=a.filter(x=>x?.poster).length}
 function render(){const host=$("list");host.textContent="";const q=$("search").value.toLowerCase().trim(),items=Object.entries(cache).filter(([,m])=>(m.title||"").toLowerCase().includes(q));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="ရုပ်ရှင်မရှိပါ။";host.append(e);return}
-items.forEach(([id,m])=>{const row=document.createElement("div");row.className="movie";const im=document.createElement("img");im.src=m.poster||"";im.alt="";im.onerror=()=>im.removeAttribute("src");const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=m.title||"အမည်မရှိ";const meta=document.createElement("small");meta.textContent=[m.type,m.country,m.genre,m.year,m.duration].filter(Boolean).join(" · ");const vid=document.createElement("small");vid.textContent=m.video?"Video URL ပါဝင်သည်":"Video URL မရှိ";info.append(title,meta,vid);const actions=document.createElement("div");actions.className="movie-actions";const eb=document.createElement("button");eb.className="secondary small";eb.textContent="ပြင်";eb.onclick=()=>editMovie(id,m);const dbtn=document.createElement("button");dbtn.className="danger small";dbtn.textContent="ဖျက်";dbtn.onclick=()=>delMovie(id,m.title||"ဒီရုပ်ရှင်");actions.append(eb,dbtn);row.append(im,info,actions);host.append(row)})}
-async function save(){try{config();const m={};fields.forEach(k=>m[k]=$(k).value.trim());if(!m.title)throw Error("ရုပ်ရှင်အမည် ထည့်ပါ။");m.created_at=(editing&&cache[editing]&&cache[editing].created_at)||Date.now();if(!m.poster)throw Error("Poster URL ထည့်ပါ။");if(!m.video)throw Error("Video URL ထည့်ပါ။");for(const k of ["poster","banner","video"])if(m[k]&&!/^https?:\/\//i.test(m[k]))throw Error(k+" URL မှန်ကန်မှု စစ်ပါ။");$("saveBtn").disabled=true;await req(db(editing),editing?"PUT":"POST",m);const wasEdit=!!editing;clearForm();msg("formMsg",wasEdit?"ပြင်ဆင်ချက် သိမ်းပြီးပါပြီ။":"ရုပ်ရှင်အသစ် သိမ်းပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
+items.forEach(([id,m])=>{const row=document.createElement("div");row.className="movie";const im=document.createElement("img");im.src=m.poster||"";im.alt="";im.onerror=()=>im.removeAttribute("src");const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=m.title||"အမည်မရှိ";const meta=document.createElement("small");meta.textContent=[m.type==="reel"?"Reel":"Movie",m.genre,m.year,m.duration].filter(Boolean).join(" · ");const vid=document.createElement("small");vid.textContent=m.video?"Video URL ပါဝင်သည်":"Video URL မရှိ";info.append(title,meta,vid);const actions=document.createElement("div");actions.className="movie-actions";const eb=document.createElement("button");eb.className="secondary small";eb.textContent="ပြင်";eb.onclick=()=>editMovie(id,m);const dbtn=document.createElement("button");dbtn.className="danger small";dbtn.textContent="ဖျက်";dbtn.onclick=()=>delMovie(id,m.title||"ဒီရုပ်ရှင်");actions.append(eb,dbtn);row.append(im,info,actions);host.append(row)})}
+async function save(){try{config();const m={};fields.forEach(k=>m[k]=$(k).value.trim());if(!m.title)throw Error("ရုပ်ရှင်အမည် ထည့်ပါ။");if(!$("cat").value)throw Error("အမျိုးအစား (Category) ရွေးပါ။");if(!m.poster)throw Error("Poster URL ထည့်ပါ။");if(!m.video)throw Error("Video URL ထည့်ပါ။");for(const k of ["poster","banner","video"])if(m[k]&&!/^https?:\/\//i.test(m[k]))throw Error(k+" URL မှန်ကန်မှု စစ်ပါ။");
+$("saveBtn").disabled=true;
+if($("typeSel").value==="auto"&&!det.ok&&/^https?:\/\//i.test(m.video))await detect();
+const old=editing&&cache[editing]||{};
+m.created_at=old.created_at||Date.now();
+m.year=String(new Date(m.created_at).getFullYear());
+m.genre=$("cat").value;m.country=COUNTRY[m.genre];
+const sec=getSec();m.duration_sec=sec;m.duration=sec?durText(sec):"";
+m.type=effType();
+if(det.ok&&det.w){m.width=det.w;m.height=det.h}else if(old.width){m.width=old.width;m.height=old.height}
+await req(db(editing),editing?"PUT":"POST",m);const wasEdit=!!editing;clearForm();msg("formMsg",(wasEdit?"ပြင်ဆင်ချက် သိမ်းပြီးပါပြီ။ ":"ရုပ်ရှင်အသစ် သိမ်းပြီးပါပြီ။ ")+"("+(m.type==="reel"?"Reel":"Movie")+" · "+m.genre+")","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
 async function delMovie(id,title){if(!confirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
 function logout(){token="";cache={};clearForm();$("admin").classList.add("hidden");$("loginCard").classList.remove("hidden");$("connection").textContent="အကောင့်ထွက်ပြီး";$("password").value=""}
-$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("saveBtn").onclick=save;$("clearBtn").onclick=clearForm;$("refreshBtn").onclick=load;$("search").oninput=render;$("logoutBtn").onclick=logout;["poster","banner"].forEach(id=>$(id).oninput=previews);
+$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("saveBtn").onclick=save;$("clearBtn").onclick=clearForm;$("refreshBtn").onclick=load;$("search").oninput=render;$("logoutBtn").onclick=logout;["poster","banner"].forEach(id=>$(id).oninput=previews);$("video").onchange=detect;$("detectBtn").onclick=detect;["dh","dm","ds","typeSel"].forEach(i=>$(i).onchange=showInfo);setYear();showInfo();
 </script></body></html>
