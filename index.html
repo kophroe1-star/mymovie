@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="my"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><title>ApyarTV Admin Panel</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--card:#151515;--line:#303030;--txt:#f5f5f5;--muted:#aaa;--red:#e50914}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Noto Sans Myanmar",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px 13px 40px}header{display:flex;align-items:center;gap:10px;margin:8px 0 22px}
+.logo{background:var(--red);border-radius:12px;padding:9px 12px;font-size:23px;font-weight:900}.brand{font-size:24px;font-weight:850}.brand span{color:var(--red)}.grow{flex:1}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:11px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0}
+h1{font-size:21px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}.sub{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+label{display:block;font-size:13px;margin:12px 0 6px;color:#ddd}input,textarea,button{font:inherit}
+input,textarea{width:100%;border:1px solid #383838;background:#0b0b0b;color:white;border-radius:10px;padding:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--red)}textarea{min-height:78px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;background:var(--red);color:white;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px solid #444}.danger{background:#76141a}.ghost{background:transparent;border:1px solid #555}
+.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}.small{padding:7px 10px;font-size:12px}
+.hidden{display:none!important}.status{padding:10px;border-radius:9px;background:#222;margin-top:12px;font-size:13px;overflow-wrap:anywhere}.ok{background:#102b20;color:#a7efcc}.err{background:#351316;color:#ffc1c1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input{min-width:0;flex:1}
+.movie{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0}.movie img{width:54px;height:81px;object-fit:cover;background:#222;border-radius:7px}.info{flex:1;min-width:0}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.movie-actions{display:flex;gap:5px}
+.previews{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pv{border:1px solid var(--line);background:#0b0b0b;border-radius:10px;padding:7px}.pv img{width:100%;display:block;object-fit:cover;background:#222;border-radius:6px}.poster{aspect-ratio:9/16}.banner{aspect-ratio:16/9;margin-top:23%}.pv small{display:block;text-align:center;color:var(--muted);font-size:10px;margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}.foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:13px}.movie-actions{flex-direction:column}.stat{padding:8px}.stat b{font-size:19px}}
+</style></head><body><div class="wrap">
+<header><div class="logo">▶</div><div class="brand">Apyar<span>TV</span></div><div class="grow"></div><span class="pill" id="connection">မချိတ်ဆက်ရသေး</span></header>
+<section class="card" id="loginCard"><h1>Admin Panel</h1><p class="sub">ApyarTV ရုပ်ရှင်စာရင်း စီမံခန့်ခွဲရန် Admin အကောင့်ဖြင့် ဝင်ပါ။</p>
+<label for="email">အီးမေးလ်</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
+<label for="password">စကားဝှက်</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<div class="actions"><button id="loginBtn">ဝင်မည်</button></div><div id="loginMsg" class="status hidden"></div></section>
+<main id="admin" class="hidden">
+<div class="stats"><div class="stat"><b id="total">0</b><span>ရုပ်ရှင်စုစုပေါင်း</span></div><div class="stat"><b id="videos">0</b><span>Video URL ပါ</span></div><div class="stat"><b id="posters">0</b><span>Poster ပါ</span></div></div>
+<section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နဲ့ ကိုက်ညီသော Data Fields ဖြစ်ပါတယ်။</p>
+<div class="grid"><div><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား</label><input id="genre" placeholder="Action, Drama..."></div><div><label>ခုနှစ်</label><input id="year" placeholder="2026"></div><div><label>ကြာချိန်</label><input id="duration" placeholder="1 နာရီ 45 မိနစ်"></div></div>
+<label>Poster Image URL (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg">
+<label>Banner Image URL (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg">
+<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
+<label>ရုပ်ရှင်အကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
+<div class="previews"><div class="pv"><img id="posterPreview" class="poster" alt="Poster Preview"><small>Poster · 9:16</small></div><div class="pv"><img id="bannerPreview" class="banner" alt="Banner Preview"><small>Banner · 16:9</small></div></div>
+<div class="actions"><button id="saveBtn">သိမ်းမည်</button><button class="secondary" id="clearBtn">ဖောင်ရှင်းမည်</button></div><div id="formMsg" class="status hidden"></div></section>
+<section class="card"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
+<div class="actions"><button class="ghost" id="logoutBtn">အကောင့်ထွက်မည်</button></div></main>
+<div class="foot">ApyarTV Admin · Firebase Realtime Database</div></div>
+<script>
+"use strict";
+/* Firebase Console > Project settings > General > Web API Key */
+const API_KEY="AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
+const DB="https://apyartv-131fa-default-rtdb.asia-southeast1.firebasedatabase.app"; // နောက်ဆုံး / မထည့်ပါနှင့်
+const $=id=>document.getElementById(id), fields=["title","genre","year","duration","poster","banner","video","desc"];
+let token="",editing="",cache={};
+function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="status "+kind}
+function hide(id){$(id).classList.add("hidden")}
+function config(){if(API_KEY.includes("PASTE_")||!API_KEY.trim())throw Error("Firebase Web API Key ကို Code ထဲတွင် ဖြည့်ပါ။")}
+function db(id=""){return DB+"/movies"+(id?"/"+encodeURIComponent(id):"")+".json?auth="+encodeURIComponent(token)}
+async function req(url,method="GET",body){const o={method,headers:{}};if(body!==undefined){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}const r=await fetch(url,o),t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.error?.message||d?.error||"HTTP "+r.status);return d}
+function previews(){const p=$("poster").value.trim(),b=$("banner").value.trim();$("posterPreview").src=p;$("bannerPreview").src=b||p}
+function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
+function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"})}
+async function login(){try{config();if(!$("email").value.trim()||!$("password").value)throw Error("အီးမေးလ်နဲ့ စကားဝှက် ဖြည့်ပါ။");$("loginBtn").disabled=true;const d=await req("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),"POST",{email:$("email").value.trim(),password:$("password").value,returnSecureToken:true});token=d.idToken;$("loginCard").classList.add("hidden");$("admin").classList.remove("hidden");$("connection").textContent="Firebase ချိတ်ဆက်ပြီး";await load()}catch(e){msg("loginMsg","ဝင်မရပါ: "+e.message,"err")}finally{$("loginBtn").disabled=false}}
+async function load(){try{$("list").innerHTML='<div class="empty">ရယူနေသည်...</div>';cache=await req(db())||{};render();stats()}catch(e){msg("formMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")} }
+function stats(){const a=Object.values(cache);$("total").textContent=a.length;$("videos").textContent=a.filter(x=>x?.video).length;$("posters").textContent=a.filter(x=>x?.poster).length}
+function render(){const host=$("list");host.textContent="";const q=$("search").value.toLowerCase().trim(),items=Object.entries(cache).filter(([,m])=>(m.title||"").toLowerCase().includes(q));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="ရုပ်ရှင်မရှိပါ။";host.append(e);return}
+items.forEach(([id,m])=>{const row=document.createElement("div");row.className="movie";const im=document.createElement("img");im.src=m.poster||"";im.alt="";im.onerror=()=>im.removeAttribute("src");const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=m.title||"အမည်မရှိ";const meta=document.createElement("small");meta.textContent=[m.genre,m.year,m.duration].filter(Boolean).join(" · ");const vid=document.createElement("small");vid.textContent=m.video?"Video URL ပါဝင်သည်":"Video URL မရှိ";info.append(title,meta,vid);const actions=document.createElement("div");actions.className="movie-actions";const eb=document.createElement("button");eb.className="secondary small";eb.textContent="ပြင်";eb.onclick=()=>editMovie(id,m);const dbtn=document.createElement("button");dbtn.className="danger small";dbtn.textContent="ဖျက်";dbtn.onclick=()=>delMovie(id,m.title||"ဒီရုပ်ရှင်");actions.append(eb,dbtn);row.append(im,info,actions);host.append(row)})}
+async function save(){try{config();const m={};fields.forEach(k=>m[k]=$(k).value.trim());if(!m.title)throw Error("ရုပ်ရှင်အမည် ထည့်ပါ။");if(!m.poster)throw Error("Poster URL ထည့်ပါ။");if(!m.video)throw Error("Video URL ထည့်ပါ။");for(const k of ["poster","banner","video"])if(m[k]&&!/^https?:\\/\\//i.test(m[k]))throw Error(k+" URL မှန်ကန်မှု စစ်ပါ။");$("saveBtn").disabled=true;await req(db(editing),editing?"PUT":"POST",m);const wasEdit=!!editing;clearForm();msg("formMsg",wasEdit?"ပြင်ဆင်ချက် သိမ်းပြီးပါပြီ။":"ရုပ်ရှင်အသစ် သိမ်းပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
+async function delMovie(id,title){if(!confirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
+function logout(){token="";cache={};clearForm();$("admin").classList.add("hidden");$("loginCard").classList.remove("hidden");$("connection").textContent="အကောင့်ထွက်ပြီး";$("password").value=""}
+$("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("saveBtn").onclick=save;$("clearBtn").onclick=clearForm;$("refreshBtn").onclick=load;$("search").oninput=render;$("logoutBtn").onclick=logout;["poster","banner"].forEach(id=>$(id).oninput=previews);
+</script></body></html>
