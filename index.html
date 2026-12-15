@@ -22,7 +22,16 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 .toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input{min-width:0;flex:1}
 .movie{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0}.movie img{width:54px;height:81px;object-fit:cover;background:#222;border-radius:7px}.info{flex:1;min-width:0}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.movie-actions{display:flex;gap:5px}
 .previews{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pv{border:1px solid var(--line);background:#0b0b0b;border-radius:10px;padding:7px}.pv img{width:100%;display:block;object-fit:cover;background:#222;border-radius:6px}.poster{aspect-ratio:9/16}.banner{aspect-ratio:16/9;margin-top:23%}.pv small{display:block;text-align:center;color:var(--muted);font-size:10px;margin-top:6px}
-.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}.foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}
+.navtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:14px 0}
+.navtabs button{background:#191919;border:1px solid #333;color:#bbb;padding:10px 5px;font-size:12px;border-radius:10px}
+.navtabs button.active{background:#401014;border-color:#a51b25;color:#ff5962}
+.panel-section{scroll-margin-top:12px}
+.panel-section.hidden{display:none!important}
+.section-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.section-head .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:520px){.navtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.navtabs button{font-size:11px;padding:9px 3px}}
+.foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:13px}.movie-actions{flex-direction:column}.stat{padding:8px}.stat b{font-size:19px}}
 </style></head><body><div class="wrap">
 <header><div class="logo">▶</div><div class="brand">Apyar<span>TV</span></div><div class="grow"></div><span class="pill" id="connection">မချိတ်ဆက်ရသေး</span></header>
@@ -32,8 +41,15 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 <div class="actions"><button id="loginBtn">ဝင်မည်</button></div><div id="loginMsg" class="status hidden"></div></section>
 <main id="admin" class="hidden">
 <div class="stats"><div class="stat"><b id="total">0</b><span>ရုပ်ရှင်စုစုပေါင်း</span></div><div class="stat"><b id="videos">0</b><span>Video URL ပါ</span></div><div class="stat"><b id="posters">0</b><span>Poster ပါ</span></div></div>
-<section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နဲ့ ကိုက်ညီသော Data Fields ဖြစ်ပါတယ်။</p>
-<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option>Myanmar Movie</option><option>Japanese Movie</option><option>Thai Movie</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
+<nav class="navtabs" aria-label="Admin sections">
+<button type="button" class="active" data-tab="content">🎬 Content</button>
+<button type="button" data-tab="ads">📢 Ads</button>
+<button type="button" data-tab="notify">🔔 Notifications</button>
+<button type="button" data-tab="update">⬆ App Update</button>
+<button type="button" data-tab="library">📚 Library</button>
+</nav>
+<div class="panel-section" data-panel="content"><section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နှင့် Firebase Data ကို တစ်ပြိုင်နက် စီမံနိုင်သည်။</p>
+<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option value="Myanmar Movie">မြန်မာအပြာကား</option><option value="Japanese Movie">JAV</option><option value="Thai Movie">နိုင်ငံစုံအပြာကား</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
 <label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
 <div class="actions" style="margin-top:8px"><button class="secondary small" id="detectBtn" type="button">🔍 Video စစ်ပြီး ကြာချိန်/Reel အလိုအလျောက်ဖြည့်မည်</button></div>
 <label>ကြာချိန် (ရွေးပါ — Video ထည့်ရင် အလိုလို ဖြည့်ပေးမယ်)</label>
@@ -46,27 +62,27 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 <label>ရုပ်ရှင်အကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
 <div class="previews"><div class="pv"><img id="posterPreview" class="poster" alt="Poster Preview"><small>Poster · 9:16</small></div><div class="pv"><img id="bannerPreview" class="banner" alt="Banner Preview"><small>Banner · 16:9</small></div></div>
 <div class="actions"><button id="saveBtn">သိမ်းမည်</button><button class="secondary" id="clearBtn">ဖောင်ရှင်းမည်</button></div><div id="formMsg" class="status hidden"></div></section>
-<section class="card" id="updCard"><h2>⬆️ App Update (ဗားရှင်းအသစ်)</h2><p class="sub">App ဗားရှင်းအသစ်ထွက်တိုင်း ဒီမှာ Download Link ထည့်ပြီး သိမ်းပါ။ User တွေရဲ့ App ဖွင့်ရင် သတိပေးချက် box နဲ့ ဒေါင်းလုပ်ခလုပ် ပေါ်ပါမယ် (လက်ရှိ App ထက် Version Code ကြီးမှ ပေါ်ပါမယ်)။</p>
+</div><div class="panel-section hidden" data-panel="update"><section class="card" id="updCard"><h2>⬆️ App Update (ဗားရှင်းအသစ်)</h2><p class="sub">App ဗားရှင်းအသစ်ထွက်တိုင်း ဒီမှာ Download Link ထည့်ပြီး သိမ်းပါ။ User တွေရဲ့ App ဖွင့်ရင် သတိပေးချက် box နဲ့ ဒေါင်းလုပ်ခလုပ် ပေါ်ပါမယ် (လက်ရှိ App ထက် Version Code ကြီးမှ ပေါ်ပါမယ်)။</p>
 <div class="grid"><div><label>Version Code * (ဥပမာ 10)</label><input id="upCode" inputmode="numeric" placeholder="10"></div><div><label>Version Name (ဥပမာ 1.9)</label><input id="upName" placeholder="1.9"></div></div>
 <label>Download Link * (APK / Google Drive / MediaFire / Play Store)</label><input id="upUrl" type="url" placeholder="https://...">
 <label>သတိပေးစာ</label><textarea id="upMsg" placeholder="ဗားရှင်းအသစ်မှာ ဘာတွေပြင်ထားလဲ..."></textarea>
 <label style="display:flex;gap:8px;align-items:center"><input id="upForce" type="checkbox" style="width:auto"> မဖြစ်မနေ Update လုပ်ရမည် ("နောက်မှ" ခလုပ်မပါ)</label>
 <div class="actions"><button id="upSave">Update ကြေညာမည်</button><button class="danger" id="upClear">ပိတ်မည်</button></div><div id="upMsgBox" class="status hidden"></div></section>
-<section class="card" id="ntCard"><h2>🔔 Notification ပို့ရန်</h2><p class="sub">ပို့ပြီးရင် User ဖုန်းတွေမှာ ၁၅ မိနစ်အတွင်း (App ပိတ်ထားလည်း) သတိပေးချက်ပေါ်ပါမယ်။</p>
+</div><div class="panel-section hidden" data-panel="notify"><section class="card" id="ntCard"><h2>🔔 Notification ပို့ရန်</h2><p class="sub">လက်ရှိစနစ်သည် App ၏ background check မှတစ်ဆင့် ပုံမှန်စစ်ဆေးပေးသည်။ အမှန်တကယ် Real-time Push အတွက် Firebase Cloud Messaging (FCM) ချိတ်ဆက်ရန် လိုအပ်သည်။</p>
 <label>ခေါင်းစဉ် *</label><input id="ntTitle" maxlength="80" placeholder="ရုပ်ရှင်သစ်များ ရောက်ပါပြီ!">
 <label>စာသား *</label><textarea id="ntBody" maxlength="300" placeholder="အသေးစိတ်..."></textarea>
 <label>နှိပ်ရင်သွားမည့် Link (မထည့်လည်းရ — မထည့်ရင် App ဖွင့်)</label><input id="ntLink" type="url" placeholder="https://...">
 <div class="actions"><button id="ntSend">ပို့မည်</button></div><div id="ntMsg" class="status hidden"></div><div id="ntList" style="margin-top:12px"></div></section>
-<section class="card" id="bnCard"><h2>📢 Banner (320×50)</h2><p class="sub">320×50 ပုံ URL ထည့်ပြီး ပြမယ့်နေရာရွေးပါ။ App မှာ ချက်ချင်းပေါ်ပါမယ်။ ပိတ်/ဖျက်လို့ရပါတယ်။</p>
+</div><div class="panel-section hidden" data-panel="ads"><section class="card" id="bnCard"><h2>📢 Banner (320×50)</h2><p class="sub">320×50 ပုံ URL ထည့်ပြီး ပြမယ့်နေရာရွေးပါ။ App မှာ ချက်ချင်းပေါ်ပါမယ်။ ပိတ်/ဖျက်လို့ရပါတယ်။</p>
 <label>ကြော်ငြာကုဒ် (Adsterra စသည့် HTML/JS code ကို ဒီမှာ paste လုပ်ပါ)</label><textarea id="bnCode" placeholder="&lt;script&gt;atOptions = {...}&lt;/script&gt;&lt;script src=&quot;//.../invoke.js&quot;&gt;&lt;/script&gt;" style="font-family:monospace;font-size:12px"></textarea><div class="sub" style="margin-top:6px">ကုဒ်ထည့်ရင် ကုဒ်ကိုပဲ သုံးပါမယ် (ပုံမလိုပါ)။ ကုဒ်မထည့်ရင် အောက်က ပုံ URL ကို သုံးပါမယ်။</div>
 <label>Banner ပုံ URL (320×50) — ကုဒ်မသုံးမှ ထည့်ပါ</label><input id="bnImg" type="url" placeholder="https://.../banner320x50.png">
-<label>နှိပ်ရင်သွားမည့် Link (ပုံ Banner အတွက်သာ)</label><input id="bnLink" type="url" placeholder="https://...">
+<label>နှိပ်ရင်သွားမည့် Link (Image Banner အတွက်သာ)</label><input id="bnLink" type="url" placeholder="https://...">
 <div class="grid"><div><label>ပြမည့်နေရာ</label><select id="bnPlace"><option value="home">Home (အတန်းကြား)</option><option value="details">Movie အသေးစိတ်စာမျက်နှာ</option><option value="bottom">အောက်ခြေ (Menu အပေါ်၊ အမြဲပေါ်)</option><option value="all">နေရာအားလုံး</option></select></div><div><label>အစီအစဉ် (နံပါတ်ငယ်ရင် ရှေ့)</label><input id="bnOrder" inputmode="numeric" value="1"></div></div>
 <div class="pv" style="margin-top:12px"><img id="bnPrev" style="width:100%;max-width:320px;aspect-ratio:320/50;object-fit:fill" alt=""><small id="bnSize">Preview · 320×50</small></div>
 <div class="actions"><button id="bnAdd">Banner ထည့်မည်</button></div><div id="bnMsg" class="status hidden"></div>
 <div id="bnList" style="margin-top:12px"></div></section>
-<section class="card"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
-<div class="actions"><button class="ghost" id="logoutBtn">အကောင့်ထွက်မည်</button></div></main>
+</div><div class="panel-section hidden" data-panel="library"><section class="card" id="movieListCard"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
+</div><div class="actions"><button class="ghost" id="logoutBtn">အကောင့်ထွက်မည်</button></div></main>
 <div class="foot">ApyarTV Admin · Firebase Realtime Database</div></div>
 <script>
 "use strict";
@@ -168,4 +184,12 @@ let ntCache={};
 async function loadNt(){try{ntCache=await req(cdb("notifications"))||{};renderNt()}catch(e){msg("ntMsg","စာရင်းဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ notifications ထည့်ထားပါသလား)","err")}}
 function renderNt(){const host=$("ntList");host.textContent="";const items=Object.entries(ntCache).sort((a,b)=>(b[1].created_at||0)-(a[1].created_at||0)).slice(0,15);items.forEach(([id,n])=>{const row=document.createElement("div");row.className="movie";const info=document.createElement("div");info.className="info";const t=document.createElement("b");t.textContent=n.title||"";const s=document.createElement("small");s.textContent=new Date(n.created_at||0).toLocaleString()+" · "+(n.body||"");info.append(t,s);const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=async()=>{try{await req(cdb("notifications/"+encodeURIComponent(id)),"DELETE");await loadNt()}catch(e){msg("ntMsg","ဖျက်မရပါ: "+e.message,"err")}};row.append(info,del);host.append(row)})}
 $("ntSend").onclick=async()=>{try{const title=$("ntTitle").value.trim(),body=$("ntBody").value.trim(),link=$("ntLink").value.trim();if(!title||!body)throw Error("ခေါင်းစဉ်နဲ့ စာသား ထည့်ပါ။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("ntSend").disabled=true;await req(cdb("notifications"),"POST",{title,body,link,created_at:Date.now()});$("ntTitle").value="";$("ntBody").value="";$("ntLink").value="";msg("ntMsg","ပို့ပြီးပါပြီ။ ၁၅ မိနစ်အတွင်း ဖုန်းတွေမှာ ပေါ်ပါမယ်။","ok");await loadNt()}catch(e){msg("ntMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("ntSend").disabled=false}};
+
+/* Clean admin workspace: show one management area at a time. */
+function selectAdminTab(name){
+  document.querySelectorAll("[data-panel]").forEach(el=>el.classList.toggle("hidden",el.dataset.panel!==name));
+  document.querySelectorAll("[data-tab]").forEach(el=>el.classList.toggle("active",el.dataset.tab===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>selectAdminTab(btn.dataset.tab)));
 </script></body></html>
