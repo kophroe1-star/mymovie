@@ -31,6 +31,11 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 .section-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
 .section-head .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:520px){.navtabs{grid-template-columns:repeat(3,minmax(0,1fr))}.navtabs button{font-size:11px;padding:9px 3px}}
+.dlg{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);animation:dlgFade .18s ease}
+.dlg-box{width:100%;max-width:360px;background:linear-gradient(160deg,#1b1b1b,#121212);border:1px solid #3a3a3a;border-radius:20px;padding:24px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(229,9,20,.25);animation:dlgPop .22s cubic-bezier(.2,.9,.3,1.2)}
+.dlg-ico{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.4)}
+.dlg-box h3{margin:0 0 8px;font-size:18px}.dlg-box p{margin:0 0 6px;font-size:14px;line-height:1.7;color:#ccc;overflow-wrap:anywhere}
+@keyframes dlgFade{from{opacity:0}to{opacity:1}}@keyframes dlgPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
 .foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:13px}.movie-actions{flex-direction:column}.stat{padding:8px}.stat b{font-size:19px}}
 </style></head><body><div class="wrap">
@@ -84,6 +89,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 </div><div class="panel-section hidden" data-panel="library"><section class="card" id="movieListCard"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
 </div><div class="actions"><button class="ghost" id="logoutBtn">အကောင့်ထွက်မည်</button></div></main>
 <div class="foot">ApyarTV Admin · Firebase Realtime Database</div></div>
+<div id="dlg" class="dlg hidden"><div class="dlg-box"><div class="dlg-ico" id="dlgIco">🗑️</div><h3 id="dlgTitle">အတည်ပြုပါ</h3><p id="dlgText"></p><div class="actions"><button class="secondary" id="dlgNo" type="button">မလုပ်တော့ပါ</button><button class="danger" id="dlgYes" type="button">ဖျက်မည်</button></div></div></div>
 <script>
 "use strict";
 /* Firebase Console > Project settings > General > Web API Key */
@@ -96,6 +102,16 @@ function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="stat
 function hide(id){$(id).classList.add("hidden")}
 function config(){if(API_KEY.includes("PASTE_")||!API_KEY.trim())throw Error("Firebase Web API Key ကို Code ထဲတွင် ဖြည့်ပါ။")}
 function db(id=""){return DB+"/movies"+(id?"/"+encodeURIComponent(id):"")+".json?auth="+encodeURIComponent(token)}
+function askConfirm(text,{title="အတည်ပြုပါ",ok="ဖျက်မည်",icon="🗑️"}={}){
+  return new Promise(res=>{
+    $("dlgTitle").textContent=title;$("dlgText").textContent=text;$("dlgYes").textContent=ok;$("dlgIco").textContent=icon;
+    const box=$("dlg");box.classList.remove("hidden");
+    const done=v=>{box.classList.add("hidden");$("dlgYes").onclick=$("dlgNo").onclick=box.onclick=null;document.removeEventListener("keydown",key);res(v)};
+    const key=e=>{if(e.key==="Escape")done(false)};
+    document.addEventListener("keydown",key);
+    $("dlgYes").onclick=()=>done(true);$("dlgNo").onclick=()=>done(false);
+    box.onclick=e=>{if(e.target===box)done(false)};
+  })}
 function newId(){return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* Network errors ("Failed to fetch") are retried up to 5 times; HTTP errors from Firebase are not. */
@@ -140,7 +156,7 @@ function detect(){
     v.src=url})}
 function setYear(){const c=editing&&cache[editing]&&cache[editing].created_at;$("yearInfo").textContent=new Date(c||Date.now()).getFullYear()}
 function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("cat").value="";setSec(0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
-function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");const g=m.genre||"";$("cat").value=COUNTRY[g]?g:"";setSec(m.duration_sec||0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"});if(m.video)detect()}
+function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");const g=m.genre||"";$("cat").value=COUNTRY[g]?g:"";setSec(m.duration_sec||0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();selectAdminTab("content");setTimeout(()=>$("editor").scrollIntoView({behavior:"smooth",block:"start"}),60);if(m.video)detect()}
 async function login(){
   const btn=$("loginBtn");
   try{
@@ -170,7 +186,7 @@ const sec=getSec();m.duration_sec=sec;m.duration=sec?durText(sec):"";
 m.type=effType();
 if(det.ok&&det.w){m.width=det.w;m.height=det.h}else if(old.width){m.width=old.width;m.height=old.height}
 await req(db(editing||newId()),"PUT",m);const wasEdit=!!editing;clearForm();msg("formMsg",(wasEdit?"ပြင်ဆင်ချက် သိမ်းပြီးပါပြီ။ ":"ရုပ်ရှင်အသစ် သိမ်းပြီးပါပြီ။ ")+"("+(m.type==="reel"?"Reel":"Movie")+" · "+m.genre+")","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
-async function delMovie(id,title){if(!confirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
+async function delMovie(id,title){if(!await askConfirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။ ပြန်ယူ၍မရပါ။',{title:"ရုပ်ရှင်ဖျက်မည်"}))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
 function logout(){token="";cache={};clearForm();$("admin").classList.add("hidden");$("loginCard").classList.remove("hidden");$("connection").textContent="အကောင့်ထွက်ပြီး";$("password").value=""}
 $("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("saveBtn").onclick=save;$("clearBtn").onclick=clearForm;$("refreshBtn").onclick=load;$("search").oninput=render;$("logoutBtn").onclick=logout;["poster","banner"].forEach(id=>$(id).oninput=previews);$("video").onchange=detect;$("detectBtn").onclick=detect;["dh","dm","ds","typeSel"].forEach(i=>$(i).onchange=showInfo);setYear();showInfo();
 
@@ -183,14 +199,14 @@ async function loadBn(){try{bnCache=await req(bdb())||{};renderBn()}catch(e){msg
 function renderBn(){const host=$("bnList");host.textContent="";const items=Object.entries(bnCache).sort((a,b)=>(a[1].order||0)-(b[1].order||0));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="Banner မရှိသေးပါ။";host.append(e);return}
 items.forEach(([id,b])=>{const row=document.createElement("div");row.className="movie";row.style.flexWrap="wrap";const im=document.createElement("img");if(b.code){im.alt="</>";im.style.cssText="width:160px;height:25px;background:#222;border-radius:4px;color:#aaa;font-size:11px"}else{im.src=b.image||"";im.style.cssText="width:160px;height:25px;object-fit:fill;border-radius:4px"};const info=document.createElement("div");info.className="info";const t=document.createElement("b");t.textContent=(b.active===false?"⛔ ပိတ်ထား · ":"✅ ပြနေ · ")+(PLACE[b.place]||b.place)+" · #"+(b.order||0);const l=document.createElement("small");l.textContent=b.code?"</> ကြော်ငြာကုဒ် ("+b.code.length+" လုံး)":(b.link||"Link မရှိ");info.append(t,l);const act=document.createElement("div");act.className="movie-actions";const tg=document.createElement("button");tg.className="secondary small";tg.textContent=b.active===false?"ဖွင့်":"ပိတ်";tg.onclick=()=>bnPatch(id,{active:b.active===false});const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=()=>bnDel(id);act.append(tg,del);row.append(im,info,act);host.append(row)})}
 async function bnPatch(id,p){try{await req(bdb(id),"PATCH",p);await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}}
-async function bnDel(id){if(!confirm("ဒီ Banner ကို ဖျက်မှာ သေချာပါသလား။"))return;try{await req(bdb(id),"DELETE");await loadBn();msg("bnMsg","ဖျက်ပြီးပါပြီ။","ok")}catch(e){msg("bnMsg","ဖျက်မရပါ: "+e.message,"err")}}
+async function bnDel(id){if(!await askConfirm("ဒီ Banner ကို ဖျက်မှာ သေချာပါသလား။",{title:"Banner ဖျက်မည်",icon:"📢"}))return;try{await req(bdb(id),"DELETE");await loadBn();msg("bnMsg","ဖျက်ပြီးပါပြီ။","ok")}catch(e){msg("bnMsg","ဖျက်မရပါ: "+e.message,"err")}}
 $("bnAdd").onclick=async()=>{try{const image=$("bnImg").value.trim(),link=$("bnLink").value.trim(),code=$("bnCode").value.trim();if(!code&&!/^https?:\/\//i.test(image))throw Error("ကြော်ငြာကုဒ် ဒါမှမဟုတ် ပုံ URL ထည့်ပါ။");if(code&&!/<\s*(script|iframe|a|img)/i.test(code))throw Error("ကုဒ်မှန်ပုံမပေါ်ပါ (<script> သို့ <iframe> ပါရမယ်)။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("bnAdd").disabled=true;await req(bdb(newId()),"PUT",{image,code,link,place:$("bnPlace").value,order:parseInt($("bnOrder").value)||0,active:true,created_at:Date.now()});$("bnImg").value="";$("bnCode").value="";$("bnLink").value="";$("bnPrev").removeAttribute("src");msg("bnMsg","Banner ထည့်ပြီးပါပြီ။","ok");await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("bnAdd").disabled=false}};
 
 /* ---------- App update (/config/update) ---------- */
 function cdb(p){return DB+"/"+p+".json?auth="+encodeURIComponent(token)}
 async function loadUpd(){try{const u=await req(cdb("config/update"));if(u){$("upCode").value=u.versionCode||"";$("upName").value=u.versionName||"";$("upUrl").value=u.url||"";$("upMsg").value=u.message||"";$("upForce").checked=!!u.force}}catch(e){msg("upMsgBox","Update ဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ config ထည့်ထားပါသလား)","err")}}
 $("upSave").onclick=async()=>{try{const vc=parseInt($("upCode").value),url=$("upUrl").value.trim();if(!(vc>0))throw Error("Version Code (ဂဏန်း) ထည့်ပါ။");if(!/^https?:\/\//i.test(url))throw Error("Download Link သည် https:// နဲ့စရပါမယ်။");$("upSave").disabled=true;await req(cdb("config/update"),"PUT",{versionCode:vc,versionName:$("upName").value.trim(),url,message:$("upMsg").value.trim(),force:$("upForce").checked,updated_at:Date.now()});msg("upMsgBox","Update ကြေညာပြီးပါပြီ။ Version Code "+vc+" ထက်နိမ့်တဲ့ App တွေမှာ ပေါ်ပါမယ်။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("upSave").disabled=false}};
-$("upClear").onclick=async()=>{if(!confirm("Update သတိပေးချက်ကို ပိတ်မှာ သေချာပါသလား။"))return;try{await req(cdb("config/update"),"DELETE");["upCode","upName","upUrl","upMsg"].forEach(i=>$(i).value="");$("upForce").checked=false;msg("upMsgBox","ပိတ်ပြီးပါပြီ။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}};
+$("upClear").onclick=async()=>{if(!await askConfirm("Update သတိပေးချက်ကို ပိတ်မှာ သေချာပါသလား။",{title:"Update ပိတ်မည်",ok:"ပိတ်မည်",icon:"⬆️"}))return;try{await req(cdb("config/update"),"DELETE");["upCode","upName","upUrl","upMsg"].forEach(i=>$(i).value="");$("upForce").checked=false;msg("upMsgBox","ပိတ်ပြီးပါပြီ။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}};
 /* ---------- Notifications (/notifications) ---------- */
 let ntCache={};
 async function loadNt(){try{ntCache=await req(cdb("notifications"))||{};renderNt()}catch(e){msg("ntMsg","စာရင်းဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ notifications ထည့်ထားပါသလား)","err")}}
