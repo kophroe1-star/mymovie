@@ -49,7 +49,7 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 <button type="button" data-tab="library">📚 Library</button>
 </nav>
 <div class="panel-section" data-panel="content"><section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နှင့် Firebase Data ကို တစ်ပြိုင်နက် စီမံနိုင်သည်။</p>
-<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option value="Myanmar Movie">မြန်မာအပြာကား</option><option value="Japanese Movie">JAV</option><option value="Thai Movie">နိုင်ငံစုံအပြာကား</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
+<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option value="Myanmar Movie">Myanmar Porn · မြန်မာအပြာကား</option><option value="Japanese Movie">Japan JAV · ဂျပန်အပြာကား</option><option value="Thai Movie">International Porn · နိုင်ငံစုံအပြာကား</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
 <label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
 <div class="actions" style="margin-top:8px"><button class="secondary small" id="detectBtn" type="button">🔍 Video စစ်ပြီး ကြာချိန်/Reel အလိုအလျောက်ဖြည့်မည်</button></div>
 <label>ကြာချိန် (ရွေးပါ — Video ထည့်ရင် အလိုလို ဖြည့်ပေးမယ်)</label>
@@ -75,10 +75,10 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 <div class="actions"><button id="ntSend">ပို့မည်</button></div><div id="ntMsg" class="status hidden"></div><div id="ntList" style="margin-top:12px"></div></section>
 </div><div class="panel-section hidden" data-panel="ads"><section class="card" id="bnCard"><h2>📢 Banner (320×50)</h2><p class="sub">320×50 ပုံ URL ထည့်ပြီး ပြမယ့်နေရာရွေးပါ။ App မှာ ချက်ချင်းပေါ်ပါမယ်။ ပိတ်/ဖျက်လို့ရပါတယ်။</p>
 <label>ကြော်ငြာကုဒ် (Adsterra စသည့် HTML/JS code ကို ဒီမှာ paste လုပ်ပါ)</label><textarea id="bnCode" placeholder="&lt;script&gt;atOptions = {...}&lt;/script&gt;&lt;script src=&quot;//.../invoke.js&quot;&gt;&lt;/script&gt;" style="font-family:monospace;font-size:12px"></textarea><div class="sub" style="margin-top:6px">ကုဒ်ထည့်ရင် ကုဒ်ကိုပဲ သုံးပါမယ် (ပုံမလိုပါ)။ ကုဒ်မထည့်ရင် အောက်က ပုံ URL ကို သုံးပါမယ်။</div>
-<label>Banner ပုံ URL (320×50) — ကုဒ်မသုံးမှ ထည့်ပါ</label><input id="bnImg" type="url" placeholder="https://.../banner320x50.png">
+<label>Banner ပုံ URL (320×50) — မူရင်းအချိုးအစားမပျက်ဘဲ App မျက်နှာပြင်အကျယ်အလိုက် ပြမည်</label><input id="bnImg" type="url" placeholder="https://.../banner320x50.png">
 <label>နှိပ်ရင်သွားမည့် Link (Image Banner အတွက်သာ)</label><input id="bnLink" type="url" placeholder="https://...">
 <div class="grid"><div><label>ပြမည့်နေရာ</label><select id="bnPlace"><option value="home">Home (အတန်းကြား)</option><option value="details">Movie အသေးစိတ်စာမျက်နှာ</option><option value="bottom">အောက်ခြေ (Menu အပေါ်၊ အမြဲပေါ်)</option><option value="all">နေရာအားလုံး</option></select></div><div><label>အစီအစဉ် (နံပါတ်ငယ်ရင် ရှေ့)</label><input id="bnOrder" inputmode="numeric" value="1"></div></div>
-<div class="pv" style="margin-top:12px"><img id="bnPrev" style="width:100%;max-width:320px;aspect-ratio:320/50;object-fit:fill" alt=""><small id="bnSize">Preview · 320×50</small></div>
+<div class="pv" style="margin-top:12px"><img id="bnPrev" style="display:block;width:100%;max-width:none;aspect-ratio:320/50;object-fit:contain;background:#050505;border-radius:6px" alt=""><small id="bnSize">Preview · 320×50</small></div>
 <div class="actions"><button id="bnAdd">Banner ထည့်မည်</button></div><div id="bnMsg" class="status hidden"></div>
 <div id="bnList" style="margin-top:12px"></div></section>
 </div><div class="panel-section hidden" data-panel="library"><section class="card" id="movieListCard"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
@@ -98,7 +98,7 @@ function config(){if(API_KEY.includes("PASTE_")||!API_KEY.trim())throw Error("Fi
 function db(id=""){return DB+"/movies"+(id?"/"+encodeURIComponent(id):"")+".json?auth="+encodeURIComponent(token)}
 async function req(url,method="GET",body){const o={method,headers:{}};if(body!==undefined){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}const r=await fetch(url,o),t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.error?.message||d?.error||"HTTP "+r.status);return d}
 function previews(){const p=$("poster").value.trim(),b=$("banner").value.trim();$("posterPreview").src=p;$("bannerPreview").src=b||p}
-const COUNTRY={"Myanmar Movie":"Myanmar","Japanese Movie":"Japan","Thai Movie":"Thailand"};
+const COUNTRY={"Myanmar Movie":"Myanmar","Japanese Movie":"Japan","Thai Movie":"International"};
 let det={dur:0,w:0,h:0,ok:false};
 function fillSel(id,max){const e=$(id);for(let i=0;i<=max;i++){const o=document.createElement("option");o.value=i;o.textContent=String(i).padStart(2,"0");e.append(o)}}
 fillSel("dh",23);fillSel("dm",59);fillSel("ds",59);
