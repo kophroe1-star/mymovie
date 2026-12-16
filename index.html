@@ -67,15 +67,15 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 </div>
 <div class="panel-section" data-panel="content"><section class="card" id="editor"><h2 id="formHeading">အပြာကားအသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နှင့် Cloudflare D1 Database ကို တစ်ပြိုင်နက် စီမံနိုင်သည်။</p>
 <div class="grid"><div class="full"><label>အပြာကားအမည် *</label><input id="title" maxlength="160" placeholder="အပြာကားအမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option value="mm_porn">Myanmar Porns · မြန်မာအပြာကားများ</option><option value="japan_jav">Japan JAV · ဂျပန်အပြာကား</option><option value="international_porn">International Porns · နိုင်ငံစုံအပြာကား</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
-<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
+<label>သို့မဟုတ် Video URL Link (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4 သို့မဟုတ် .m3u8">
 <div class="actions" style="margin-top:8px"><button class="secondary small" id="detectBtn" type="button">🔍 Video စစ်ပြီး ကြာချိန်/Reel အလိုအလျောက်ဖြည့်မည်</button></div>
 <label>ကြာချိန် (ရွေးပါ — Video ထည့်ရင် အလိုလို ဖြည့်ပေးမယ်)</label>
 <div class="dur"><select id="dh"></select><span>နာရီ</span><select id="dm"></select><span>မိနစ်</span><select id="ds"></select><span>စက္ကန့်</span></div>
 <label>Type (Movie / Reel)</label><select id="typeSel"><option value="auto">Auto (5 မိနစ်အောက် သို့ 9:16 = Reel)</option><option value="movie">Movie အဖြစ်သာ သတ်မှတ်</option><option value="reel">Reel အဖြစ်သာ သတ်မှတ်</option></select>
 <div id="detectInfo" class="status">Video URL ထည့်ပါ။ Type: —</div>
 <div class="sub" style="margin-top:10px">ခုနှစ်: <b id="yearInfo"></b> (တင်သည့်နေ့ရက်အတိုင်း အလိုအလျောက်)</div>
-<label>Poster Image URL (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg">
-<label>Banner Image URL (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg">
+<label>သို့မဟုတ် Poster Image URL Link (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg">
+<label>သို့မဟုတ် Banner Image URL Link (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg">
 <label>အပြာကားအကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
 <div class="previews"><div class="pv"><img id="posterPreview" class="poster" alt="Poster Preview"><small>Poster · 9:16</small></div><div class="pv"><img id="bannerPreview" class="banner" alt="Banner Preview"><small>Banner · 16:9</small></div></div>
 <div class="actions"><button id="saveBtn">သိမ်းမည်</button><button class="secondary" id="clearBtn">ဖောင်ရှင်းမည်</button></div><div id="formMsg" class="status hidden"></div></section>
