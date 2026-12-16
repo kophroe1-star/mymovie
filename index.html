@@ -22,69 +22,128 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#292929;border:1px
 .toolbar{display:flex;gap:8px;margin-bottom:10px}.toolbar input{min-width:0;flex:1}
 .movie{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0}.movie img{width:54px;height:81px;object-fit:cover;background:#222;border-radius:7px}.info{flex:1;min-width:0}.info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.movie-actions{display:flex;gap:5px}
 .previews{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pv{border:1px solid var(--line);background:#0b0b0b;border-radius:10px;padding:7px}.pv img{width:100%;display:block;object-fit:cover;background:#222;border-radius:6px}.poster{aspect-ratio:9/16}.banner{aspect-ratio:16/9;margin-top:23%}.pv small{display:block;text-align:center;color:var(--muted);font-size:10px;margin-top:6px}
-.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}.foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:13px}.movie-actions{flex-direction:column}.stat{padding:8px}.stat b{font-size:19px}}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 20px;margin:12px 0 18px;border:1px solid #3b3030;border-radius:20px;background:radial-gradient(circle at 90% 0%,rgba(229,9,20,.20),transparent 42%),linear-gradient(135deg,#1b1718,#111114 65%)}
+.welcome h1{font-size:24px;margin:5px 0}.welcome p{font-size:12px;color:#aaa;margin:0}.eyebrow{font-size:9px;letter-spacing:2px;color:#c9a96e;font-weight:800}.live-dot{font-size:9px;letter-spacing:1px;color:#8bd6a5;white-space:nowrap}
+.admin-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:15px;align-items:start}.navtabs{display:flex;flex-direction:column;gap:6px;margin:0;padding:12px;background:#111113;border:1px solid #292629;border-radius:17px;position:sticky;top:12px}
+.nav-caption{font-size:9px;letter-spacing:1.5px;color:#777;padding:7px 9px 4px;font-weight:800}.nav-caption-gap{margin-top:9px}.navtabs button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid transparent;color:#aaa;padding:10px;border-radius:11px;font-size:12px}.navtabs button b{display:block;color:inherit;font-size:12px}.navtabs button small{display:block;color:#777;font-size:9px;font-weight:400;margin-top:3px}.navtabs button.active{background:linear-gradient(100deg,rgba(229,9,20,.19),rgba(201,169,110,.06));border-color:#633037;color:#fff}.navtabs button.active .nav-ico{color:#f04450}.nav-ico{width:27px;height:27px;display:grid;place-items:center;border-radius:8px;background:#222;color:#c9a96e;font-size:17px;flex:none}.nav-bottom{border-top:1px solid #292629;margin-top:9px;padding:13px 8px 4px;color:#777;font-size:10px}.workspace{min-width:0}.panel-section{scroll-margin-top:12px}.panel-section.hidden{display:none!important}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}.section-title h2{font-size:21px;margin:4px 0}.section-title .sub{margin:0}.premium-chip{border:1px solid #665334;color:#d8bd85;border-radius:99px;padding:6px 10px;font-size:9px;letter-spacing:1px}
+.dashboard-stats{margin:0 0 12px}.dashboard-stats .stat{background:linear-gradient(145deg,#1c1a1b,#121214);padding:16px;border-color:#343034}.dashboard-stats .stat b{font-size:29px;margin:8px 0 2px}.dashboard-stats .stat span{font-size:11px}.dashboard-stats .stat small{font-size:9px;color:#777}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick-card{background:#151416;border:1px solid #302c30;border-radius:14px;padding:15px 12px;text-align:left;display:flex;flex-direction:column;gap:6px}.quick-card span{color:#e50914;font-size:22px}.quick-card b{font-size:11px}.quick-card small{font-size:9px;color:#888}.logout-row{margin:14px 0}.logout-row button{width:100%}
+.section-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.section-head .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:620px){.admin-layout{grid-template-columns:1fr;gap:10px}.navtabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px}.nav-caption{grid-column:1/-1}.nav-caption-gap{margin-top:2px}.navtabs button{padding:9px 7px}.nav-bottom{display:none}.quick-grid{grid-template-columns:1fr}.welcome{padding:18px}.welcome h1{font-size:20px}}
+.dlg{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);animation:dlgFade .18s ease}
+.dlg-box{width:100%;max-width:360px;background:linear-gradient(160deg,#1b1b1b,#121212);border:1px solid #3a3a3a;border-radius:20px;padding:24px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 1px rgba(229,9,20,.25);animation:dlgPop .22s cubic-bezier(.2,.9,.3,1.2)}
+.dlg-ico{width:58px;height:58px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.4)}
+.dlg-box h3{margin:0 0 8px;font-size:18px}.dlg-box p{margin:0 0 6px;font-size:14px;line-height:1.7;color:#ccc;overflow-wrap:anywhere}
+@keyframes dlgFade{from{opacity:0}to{opacity:1}}@keyframes dlgPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.foot{text-align:center;color:#666;font-size:11px;margin-top:20px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.card{padding:13px}.movie-actions{flex-direction:column}.dashboard-stats .stat{padding:9px}.dashboard-stats .stat b{font-size:22px}.dashboard-stats .stat span{font-size:10px}.quick-card{padding:12px}}
 </style></head><body><div class="wrap">
 <header><div class="logo">▶</div><div class="brand">Apyar<span>TV</span></div><div class="grow"></div><span class="pill" id="connection">မချိတ်ဆက်ရသေး</span></header>
-<section class="card" id="loginCard"><h1>Admin Panel</h1><p class="sub">ApyarTV ရုပ်ရှင်စာရင်း စီမံခန့်ခွဲရန် Admin အကောင့်ဖြင့် ဝင်ပါ။</p>
+<section class="card" id="loginCard"><h1>Admin Panel</h1><p class="sub">ApyarTV အပြာကားစာရင်း စီမံခန့်ခွဲရန် Admin အကောင့်ဖြင့် ဝင်ပါ။</p>
 <label for="email">အီးမေးလ်</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
 <label for="password">စကားဝှက်</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
 <div class="actions"><button id="loginBtn">ဝင်မည်</button></div><div id="loginMsg" class="status hidden"></div></section>
 <main id="admin" class="hidden">
-<div class="stats"><div class="stat"><b id="total">0</b><span>ရုပ်ရှင်စုစုပေါင်း</span></div><div class="stat"><b id="videos">0</b><span>Video URL ပါ</span></div><div class="stat"><b id="posters">0</b><span>Poster ပါ</span></div></div>
-<section class="card" id="editor"><h2 id="formHeading">ရုပ်ရှင်အသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နဲ့ ကိုက်ညီသော Data Fields ဖြစ်ပါတယ်။</p>
-<div class="grid"><div class="full"><label>ရုပ်ရှင်အမည် *</label><input id="title" maxlength="160" placeholder="ရုပ်ရှင်အမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option>Myanmar Movie</option><option>Japanese Movie</option><option>Thai Movie</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
-<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4"><label>သို့မဟုတ် Video ဖိုင်ကို R2 သို့ Upload လုပ်ရန်</label><input id="videoFile" type="file" accept="video/*">
+<section class="welcome"><div><span class="eyebrow">CONTROL CENTER</span><h1>မင်္ဂလာပါ၊ Admin</h1><p>သင့် ApyarTV App ကို တစ်နေရာတည်းမှ စီမံခန့်ခွဲပါ။</p></div><span class="live-dot">● SYSTEM</span></section>
+<div class="admin-layout">
+<aside class="navtabs" aria-label="Admin sections">
+<div class="nav-caption">MAIN MENU</div>
+<button type="button" class="active" data-tab="dashboard"><span class="nav-ico">⌂</span><span><b>Dashboard</b><small>အခြေအနေ အကျဉ်းချုပ်</small></span></button>
+<button type="button" data-tab="library"><span class="nav-ico">▤</span><span><b>Library</b><small>Movie စာရင်း</small></span></button>
+<button type="button" data-tab="content"><span class="nav-ico">＋</span><span><b>Post Movie</b><small>အသစ်တင်ရန်</small></span></button>
+<div class="nav-caption nav-caption-gap">APP MANAGEMENT</div>
+<button type="button" data-tab="ads"><span class="nav-ico">▧</span><span><b>Banners</b><small>ကြော်ငြာ စီမံရန်</small></span></button>
+<button type="button" data-tab="notify"><span class="nav-ico">♧</span><span><b>Notifications</b><small>အသိပေးချက် ပို့ရန်</small></span></button>
+<button type="button" data-tab="update"><span class="nav-ico">⇧</span><span><b>App Update</b><small>Version စီမံရန်</small></span></button>
+<div class="nav-bottom"><span class="live-dot">●</span> Admin Workspace</div>
+</aside>
+<div class="workspace">
+<div class="panel-section" data-panel="dashboard">
+<div class="section-title"><div><span class="eyebrow">OVERVIEW</span><h2>Dashboard</h2><p class="sub">လက်ရှိ Library အခြေအနေ</p></div><span class="premium-chip">PREMIUM</span></div>
+<div class="stats dashboard-stats"><div class="stat"><span>အပြာကားစုစုပေါင်း</span><b id="total">0</b><small>Library items</small></div><div class="stat"><span>Video URL ပါ</span><b id="videos">0</b><small>Video sources</small></div><div class="stat"><span>Poster ပါ</span><b id="posters">0</b><small>Artwork ready</small></div></div>
+<div class="quick-grid"><button type="button" class="quick-card" data-tab="content"><span>＋</span><b>Movie အသစ်တင်ရန်</b><small>Post Movie</small></button><button type="button" class="quick-card" data-tab="library"><span>▤</span><b>Library ကြည့်ရန်</b><small>Manage titles</small></button><button type="button" class="quick-card" data-tab="ads"><span>▧</span><b>Banner စီမံရန်</b><small>Manage banners</small></button></div>
+</div>
+<div class="panel-section" data-panel="content"><section class="card" id="editor"><h2 id="formHeading">အပြာကားအသစ် ထည့်ရန်</h2><p class="sub">Poster 9:16၊ Banner 16:9 ထည့်ပါ။ App နှင့် Cloudflare D1 Database ကို တစ်ပြိုင်နက် စီမံနိုင်သည်။</p>
+<div class="grid"><div class="full"><label>အပြာကားအမည် *</label><input id="title" maxlength="160" placeholder="အပြာကားအမည်"></div><div><label>အမျိုးအစား (Category) *</label><select id="cat"><option value="">— ရွေးပါ —</option><option value="mm_porn">Myanmar Porns · မြန်မာအပြာကားများ</option><option value="japan_jav">Japan JAV · ဂျပန်အပြာကား</option><option value="international_porn">International Porns · နိုင်ငံစုံအပြာကား</option></select></div><div><label>Rating (10 မှတ်)</label><input id="rating" inputmode="decimal" placeholder="8.5"></div></div>
+<label>Video URL (MP4 / HLS) *</label><input id="video" type="url" placeholder="https://.../movie.mp4">
 <div class="actions" style="margin-top:8px"><button class="secondary small" id="detectBtn" type="button">🔍 Video စစ်ပြီး ကြာချိန်/Reel အလိုအလျောက်ဖြည့်မည်</button></div>
 <label>ကြာချိန် (ရွေးပါ — Video ထည့်ရင် အလိုလို ဖြည့်ပေးမယ်)</label>
 <div class="dur"><select id="dh"></select><span>နာရီ</span><select id="dm"></select><span>မိနစ်</span><select id="ds"></select><span>စက္ကန့်</span></div>
 <label>Type (Movie / Reel)</label><select id="typeSel"><option value="auto">Auto (5 မိနစ်အောက် သို့ 9:16 = Reel)</option><option value="movie">Movie အဖြစ်သာ သတ်မှတ်</option><option value="reel">Reel အဖြစ်သာ သတ်မှတ်</option></select>
 <div id="detectInfo" class="status">Video URL ထည့်ပါ။ Type: —</div>
 <div class="sub" style="margin-top:10px">ခုနှစ်: <b id="yearInfo"></b> (တင်သည့်နေ့ရက်အတိုင်း အလိုအလျောက်)</div>
-<label>Poster Image URL (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg"><label>သို့မဟုတ် Poster ကို R2 သို့ Upload လုပ်ရန်</label><input id="posterFile" type="file" accept="image/*">
-<label>Banner Image URL (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg"><label>သို့မဟုတ် Banner ကို R2 သို့ Upload လုပ်ရန်</label><input id="bannerFile" type="file" accept="image/*">
-<label>ရုပ်ရှင်အကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
+<label>Poster Image URL (9:16) *</label><input id="poster" type="url" placeholder="https://.../poster.jpg">
+<label>Banner Image URL (16:9)</label><input id="banner" type="url" placeholder="https://.../banner.jpg">
+<label>အပြာကားအကျဉ်းချုပ် (Admin မှတ်တမ်း)</label><textarea id="desc" maxlength="3000" placeholder="အကျဉ်းချုပ်..."></textarea>
 <div class="previews"><div class="pv"><img id="posterPreview" class="poster" alt="Poster Preview"><small>Poster · 9:16</small></div><div class="pv"><img id="bannerPreview" class="banner" alt="Banner Preview"><small>Banner · 16:9</small></div></div>
 <div class="actions"><button id="saveBtn">သိမ်းမည်</button><button class="secondary" id="clearBtn">ဖောင်ရှင်းမည်</button></div><div id="formMsg" class="status hidden"></div></section>
-<section class="card" id="updCard"><h2>⬆️ App Update (ဗားရှင်းအသစ်)</h2><p class="sub">App ဗားရှင်းအသစ်ထွက်တိုင်း ဒီမှာ Download Link ထည့်ပြီး သိမ်းပါ။ User တွေရဲ့ App ဖွင့်ရင် သတိပေးချက် box နဲ့ ဒေါင်းလုပ်ခလုပ် ပေါ်ပါမယ် (လက်ရှိ App ထက် Version Code ကြီးမှ ပေါ်ပါမယ်)။</p>
+</div><div class="panel-section hidden" data-panel="update"><section class="card" id="updCard"><h2>⬆️ App Update (ဗားရှင်းအသစ်)</h2><p class="sub">App ဗားရှင်းအသစ်ထွက်တိုင်း ဒီမှာ Download Link ထည့်ပြီး သိမ်းပါ။ User တွေရဲ့ App ဖွင့်ရင် သတိပေးချက် box နဲ့ ဒေါင်းလုပ်ခလုပ် ပေါ်ပါမယ် (လက်ရှိ App ထက် Version Code ကြီးမှ ပေါ်ပါမယ်)။</p>
 <div class="grid"><div><label>Version Code * (ဥပမာ 10)</label><input id="upCode" inputmode="numeric" placeholder="10"></div><div><label>Version Name (ဥပမာ 1.9)</label><input id="upName" placeholder="1.9"></div></div>
 <label>Download Link * (APK / Google Drive / MediaFire / Play Store)</label><input id="upUrl" type="url" placeholder="https://...">
 <label>သတိပေးစာ</label><textarea id="upMsg" placeholder="ဗားရှင်းအသစ်မှာ ဘာတွေပြင်ထားလဲ..."></textarea>
 <label style="display:flex;gap:8px;align-items:center"><input id="upForce" type="checkbox" style="width:auto"> မဖြစ်မနေ Update လုပ်ရမည် ("နောက်မှ" ခလုပ်မပါ)</label>
 <div class="actions"><button id="upSave">Update ကြေညာမည်</button><button class="danger" id="upClear">ပိတ်မည်</button></div><div id="upMsgBox" class="status hidden"></div></section>
-<section class="card" id="ntCard"><h2>🔔 Notification ပို့ရန်</h2><p class="sub">ပို့ပြီးရင် User ဖုန်းတွေမှာ ၁၅ မိနစ်အတွင်း (App ပိတ်ထားလည်း) သတိပေးချက်ပေါ်ပါမယ်။</p>
-<label>ခေါင်းစဉ် *</label><input id="ntTitle" maxlength="80" placeholder="ရုပ်ရှင်သစ်များ ရောက်ပါပြီ!">
+</div><div class="panel-section hidden" data-panel="notify"><section class="card" id="ntCard"><h2>🔔 Notification ပို့ရန်</h2><p class="sub">လက်ရှိစနစ်သည် App ၏ background check မှတစ်ဆင့် ပုံမှန်စစ်ဆေးပေးသည်။ အမှန်တကယ် Real-time Push အတွက် Firebase Cloud Messaging (FCM) ချိတ်ဆက်ရန် လိုအပ်သည်။</p>
+<label>ခေါင်းစဉ် *</label><input id="ntTitle" maxlength="80" placeholder="အပြာကားသစ်များ ရောက်ပါပြီ!">
 <label>စာသား *</label><textarea id="ntBody" maxlength="300" placeholder="အသေးစိတ်..."></textarea>
 <label>နှိပ်ရင်သွားမည့် Link (မထည့်လည်းရ — မထည့်ရင် App ဖွင့်)</label><input id="ntLink" type="url" placeholder="https://...">
 <div class="actions"><button id="ntSend">ပို့မည်</button></div><div id="ntMsg" class="status hidden"></div><div id="ntList" style="margin-top:12px"></div></section>
-<section class="card" id="bnCard"><h2>📢 Banner (320×50)</h2><p class="sub">320×50 ပုံ URL ထည့်ပြီး ပြမယ့်နေရာရွေးပါ။ App မှာ ချက်ချင်းပေါ်ပါမယ်။ ပိတ်/ဖျက်လို့ရပါတယ်။</p>
+</div><div class="panel-section hidden" data-panel="ads"><section class="card" id="bnCard"><h2>📢 Banner (320×50)</h2><p class="sub">320×50 ပုံ URL ထည့်ပြီး ပြမယ့်နေရာရွေးပါ။ App မှာ ချက်ချင်းပေါ်ပါမယ်။ ပိတ်/ဖျက်လို့ရပါတယ်။</p>
 <label>ကြော်ငြာကုဒ် (Adsterra စသည့် HTML/JS code ကို ဒီမှာ paste လုပ်ပါ)</label><textarea id="bnCode" placeholder="&lt;script&gt;atOptions = {...}&lt;/script&gt;&lt;script src=&quot;//.../invoke.js&quot;&gt;&lt;/script&gt;" style="font-family:monospace;font-size:12px"></textarea><div class="sub" style="margin-top:6px">ကုဒ်ထည့်ရင် ကုဒ်ကိုပဲ သုံးပါမယ် (ပုံမလိုပါ)။ ကုဒ်မထည့်ရင် အောက်က ပုံ URL ကို သုံးပါမယ်။</div>
-<label>Banner ပုံ URL (320×50) — ကုဒ်မသုံးမှ ထည့်ပါ</label><input id="bnImg" type="url" placeholder="https://.../banner320x50.png"><label>သို့မဟုတ် Banner ပုံကို R2 သို့ Upload လုပ်ရန်</label><input id="bnFile" type="file" accept="image/*">
-<label>နှိပ်ရင်သွားမည့် Link (ပုံ Banner အတွက်သာ)</label><input id="bnLink" type="url" placeholder="https://...">
+<label>Banner ပုံ URL (320×50) — မူရင်းအချိုးအစားမပျက်ဘဲ App မျက်နှာပြင်အကျယ်အလိုက် ပြမည်</label><input id="bnImg" type="url" placeholder="https://.../banner320x50.png">
+<label>နှိပ်ရင်သွားမည့် Link (Image Banner အတွက်သာ)</label><input id="bnLink" type="url" placeholder="https://...">
 <div class="grid"><div><label>ပြမည့်နေရာ</label><select id="bnPlace"><option value="home">Home (အတန်းကြား)</option><option value="details">Movie အသေးစိတ်စာမျက်နှာ</option><option value="bottom">အောက်ခြေ (Menu အပေါ်၊ အမြဲပေါ်)</option><option value="all">နေရာအားလုံး</option></select></div><div><label>အစီအစဉ် (နံပါတ်ငယ်ရင် ရှေ့)</label><input id="bnOrder" inputmode="numeric" value="1"></div></div>
-<div class="pv" style="margin-top:12px"><img id="bnPrev" style="width:100%;max-width:320px;aspect-ratio:320/50;object-fit:fill" alt=""><small id="bnSize">Preview · 320×50</small></div>
+<div class="pv" style="margin-top:12px"><img id="bnPrev" style="display:block;width:100%;max-width:none;aspect-ratio:320/50;object-fit:contain;background:#050505;border-radius:6px" alt=""><small id="bnSize">Preview · 320×50</small></div>
 <div class="actions"><button id="bnAdd">Banner ထည့်မည်</button></div><div id="bnMsg" class="status hidden"></div>
 <div id="bnList" style="margin-top:12px"></div></section>
-<section class="card"><h2>ရုပ်ရှင်စာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="ရုပ်ရှင်အမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
-<div class="actions"><button class="ghost" id="logoutBtn">အကောင့်ထွက်မည်</button></div></main>
-<div class="foot">ApyarTV Admin · Cloudflare D1 + R2</div></div>
+</div><div class="panel-section hidden" data-panel="library"><section class="card" id="movieListCard"><h2>အပြာကားစာရင်း</h2><div class="toolbar"><input id="search" type="search" placeholder="အပြာကားအမည် ရှာရန်"><button class="secondary small" id="refreshBtn">ပြန်ဖတ်မည်</button></div><div id="list"><div class="empty">စာရင်းရယူနေသည်...</div></div></section>
+</div></div></div><div class="logout-row"><button class="ghost" id="logoutBtn">↪ အကောင့်ထွက်မည်</button></div></main>
+<div class="foot">ApyarTV ADMIN · PREMIUM WORKSPACE</div></div>
+<div id="dlg" class="dlg hidden"><div class="dlg-box"><div class="dlg-ico" id="dlgIco">🗑️</div><h3 id="dlgTitle">အတည်ပြုပါ</h3><p id="dlgText"></p><div class="actions"><button class="secondary" id="dlgNo" type="button">မလုပ်တော့ပါ</button><button class="danger" id="dlgYes" type="button">ဖျက်မည်</button></div></div></div>
 <script>
 "use strict";
 /* Firebase Console > Project settings > General > Web API Key */
 const API_KEY="AIzaSyAhziJDJ-Lcohlh6OeldDR9BOdxSt8oBWg";
 const ADMIN_UID="Jx8UN7RD0iTcR8jb5Y6eDFzB4rE2"; // ခွင့်ပြုထားသော Admin User UID
-const API="https://api.apyartv.com";
+const API_BASE="https://api.apyartv.com";
+
 const $=id=>document.getElementById(id), fields=["title","rating","poster","banner","video","desc"];
 let token="",editing="",cache={};
 function msg(id,text,kind=""){const e=$(id);e.textContent=text;e.className="status "+kind}
 function hide(id){$(id).classList.add("hidden")}
 function config(){if(API_KEY.includes("PASTE_")||!API_KEY.trim())throw Error("Firebase Web API Key ကို Code ထဲတွင် ဖြည့်ပါ။")}
-function db(id=""){return API+"/api/admin/movies"+(id?"/"+encodeURIComponent(id):"")}
-async function req(url,method="GET",body){const u=new URL(url),path=u.pathname;const o={method,headers:{"Authorization":"Bearer "+token}};if(body!==undefined){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}const r=await fetch(url,o),t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.error?.message||d?.error||"HTTP "+r.status);if(path==="/api/admin/movies"&&method==="GET"){return Object.fromEntries((d.data||[]).map(x=>[x.id,x]))}if(path==="/api/admin/banners"&&method==="GET"){return Object.fromEntries((d.data||[]).map(x=>[x.id,x]))}if(path==="/api/admin/notifications"&&method==="GET")return d.data||{};return d?.data&&path.endsWith("/settings/update")?d.data:d}
-async function uploadToR2(inputId,folder,targetId){const f=$(inputId).files?.[0];if(!f)return;const fd=new FormData();fd.append("file",f);fd.append("folder",folder);const r=await fetch(API+"/api/admin/upload",{method:"POST",headers:{Authorization:"Bearer "+token},body:fd});const d=await r.json();if(!r.ok||!d.success)throw Error(d.error||"R2 Upload မအောင်မြင်ပါ");$(targetId).value=d.url;$(inputId).value="";if(targetId==="poster"||targetId==="banner")previews();if(targetId==="bnImg")$("bnImg").dispatchEvent(new Event("input"));return d.url}
-$("videoFile").onchange=()=>uploadToR2("videoFile","apyartv-videos","video").catch(e=>msg("formMsg",e.message,"err"));$("posterFile").onchange=()=>uploadToR2("posterFile","apyartv-images","poster").catch(e=>msg("formMsg",e.message,"err"));$("bannerFile").onchange=()=>uploadToR2("bannerFile","apyartv-images","banner").catch(e=>msg("formMsg",e.message,"err"));$("bnFile").onchange=()=>uploadToR2("bnFile","apyartv-images","bnImg").catch(e=>msg("bnMsg",e.message,"err"));
+function api(path){return API_BASE+path}
+function db(id=""){return api(id?"/api/admin/movies/"+encodeURIComponent(id):"/api/admin/movies")}
+function bdb(id=""){return api(id?"/api/admin/banners/"+encodeURIComponent(id):"/api/admin/banners")}
+function cdb(path){return api(path==="config/update"?"/api/admin/settings/update":"/api/admin/"+path)}
+function askConfirm(text,{title="အတည်ပြုပါ",ok="ဖျက်မည်",icon="🗑️"}={}){
+  return new Promise(res=>{
+    $("dlgTitle").textContent=title;$("dlgText").textContent=text;$("dlgYes").textContent=ok;$("dlgIco").textContent=icon;
+    const box=$("dlg");box.classList.remove("hidden");
+    const done=v=>{box.classList.add("hidden");$("dlgYes").onclick=$("dlgNo").onclick=box.onclick=null;document.removeEventListener("keydown",key);res(v)};
+    const key=e=>{if(e.key==="Escape")done(false)};
+    document.addEventListener("keydown",key);
+    $("dlgYes").onclick=()=>done(true);$("dlgNo").onclick=()=>done(false);
+    box.onclick=e=>{if(e.target===box)done(false)};
+  })}
+function newId(){return "m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* Network errors ("Failed to fetch") are retried up to 5 times; HTTP errors from Firebase are not. */
+async function req(url,method="GET",body){
+  const headers={}; if(body!==undefined)headers["Content-Type"]="application/json";
+  if(token && url.startsWith(API_BASE))headers.Authorization="Bearer "+token;
+  const options={method,headers}; if(body!==undefined)options.body=JSON.stringify(body);
+  const response=await fetch(url,options); const raw=await response.text(); let data;
+  try{data=raw?JSON.parse(raw):null}catch{data=raw}
+  if(!response.ok)throw Error(data?.error||data?.message||("HTTP "+response.status));
+  return data;
+}
 function previews(){const p=$("poster").value.trim(),b=$("banner").value.trim();$("posterPreview").src=p;$("bannerPreview").src=b||p}
-const COUNTRY={"Myanmar Movie":"Myanmar","Japanese Movie":"Japan","Thai Movie":"Thailand"};
+const CATEGORY_LABEL={mm_porn:"Myanmar Porns",japan_jav:"Japan JAV",international_porn:"International Porns"};
+const COUNTRY={mm_porn:"Myanmar",japan_jav:"Japan",international_porn:"International"};
+let categories=[];
 let det={dur:0,w:0,h:0,ok:false};
 function fillSel(id,max){const e=$(id);for(let i=0;i<=max;i++){const o=document.createElement("option");o.value=i;o.textContent=String(i).padStart(2,"0");e.append(o)}}
 fillSel("dh",23);fillSel("dm",59);fillSel("ds",59);
@@ -113,63 +172,69 @@ function detect(){
     v.onerror=()=>{clearTimeout(tm);det={dur:0,w:0,h:0,ok:false};showInfo();res()};
     v.src=url})}
 function setYear(){const c=editing&&cache[editing]&&cache[editing].created_at;$("yearInfo").textContent=new Date(c||Date.now()).getFullYear()}
-function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("cat").value="";setSec(0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင်အသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
-function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");const g=m.genre||"";$("cat").value=COUNTRY[g]?g:"";setSec(m.duration_sec||0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="ရုပ်ရှင် ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();$("editor").scrollIntoView({behavior:"smooth"});if(m.video)detect()}
+function clearForm(){editing="";fields.forEach(k=>$(k).value="");$("cat").value="";setSec(0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="အပြာကားအသစ် ထည့်ရန်";$("saveBtn").textContent="သိမ်းမည်";$("posterPreview").removeAttribute("src");$("bannerPreview").removeAttribute("src");hide("formMsg")}
+function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");const g=m.genre||"";$("cat").value=COUNTRY[g]?g:"";setSec(m.duration_sec||0);$("typeSel").value="auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="အပြာကား ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();selectAdminTab("content");setTimeout(()=>$("editor").scrollIntoView({behavior:"smooth",block:"start"}),60);if(m.video)detect()}
 async function login(){
-  const btn=$("loginBtn");
-  try{
-    config();
-    if(!$("email").value.trim()||!$("password").value) throw Error("အီးမေးလ်နဲ့ စကားဝှက် ဖြည့်ပါ။");
-    btn.disabled=true; btn.textContent="စစ်ဆေးနေသည်...";
-    msg("loginMsg","Firebase ကို ဆက်သွယ်နေသည်။ ခဏစောင့်ပါ...","");
-    const task=req("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),"POST",{email:$("email").value.trim(),password:$("password").value,returnSecureToken:true});
-    const d=await Promise.race([task,new Promise((_,reject)=>setTimeout(()=>reject(Error("Firebase ဆက်သွယ်မှု အချိန်ကျော်သွားသည်။ Internet၊ API Key နှင့် Firebase Authentication ကို စစ်ပါ။")),15000))]);
-    if(d.localId!==ADMIN_UID) throw Error("ဒီအကောင့်မှာ Admin ခွင့်ပြုချက်မရှိပါ။ Firebase UID မကိုက်ပါ။");
-    token=d.idToken;
-    const vr=await fetch(API+"/api/admin/verify",{method:"POST",headers:{Authorization:"Bearer "+token}});const vd=await vr.json();if(!vr.ok||!vd.success)throw Error(vd.error||"Cloudflare Admin စစ်ဆေးမှု မအောင်မြင်ပါ။");
-    $("loginCard").classList.add("hidden"); $("admin").classList.remove("hidden"); $("connection").textContent="Cloudflare ချိတ်ဆက်ပြီး"; await load();
-  }catch(e){msg("loginMsg","ဝင်မရပါ: "+(e?.message||String(e)),"err");}
-  finally{btn.disabled=false;btn.textContent="ဝင်မည်";}
+ const btn=$("loginBtn"); try{config(); if(!$("email").value.trim()||!$("password").value)throw Error("အီးမေးလ်နဲ့ စကားဝှက် ဖြည့်ပါ။");
+ btn.disabled=true;btn.textContent="စစ်ဆေးနေသည်...";
+ const auth=await req("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+encodeURIComponent(API_KEY),"POST",{email:$("email").value.trim(),password:$("password").value,returnSecureToken:true});
+ if(auth.localId!==ADMIN_UID)throw Error("ဒီအကောင့်မှာ Admin ခွင့်ပြုချက်မရှိပါ။"); token=auth.idToken;
+ const verified=await req(api("/api/admin/verify"),"POST",{}); if(!verified.admin)throw Error("Worker Admin အတည်ပြုမှု မအောင်မြင်ပါ။");
+ $("loginCard").classList.add("hidden");$("admin").classList.remove("hidden");$("connection").textContent="Cloudflare D1 ချိတ်ဆက်ပြီး";await load();
+ }catch(e){token="";msg("loginMsg","ဝင်မရပါ: "+e.message,"err")}finally{btn.disabled=false;btn.textContent="ဝင်မည်"}
 }
-async function load(){loadBn();loadUpd();loadNt();try{$("list").innerHTML='<div class="empty">ရယူနေသည်...</div>';cache=await req(db())||{};render();stats()}catch(e){msg("formMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")} }
-function stats(){const a=Object.values(cache);$("total").textContent=a.length;$("videos").textContent=a.filter(x=>x?.video).length;$("posters").textContent=a.filter(x=>x?.poster).length}
-function render(){const host=$("list");host.textContent="";const q=$("search").value.toLowerCase().trim(),items=Object.entries(cache).filter(([,m])=>(m.title||"").toLowerCase().includes(q));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="ရုပ်ရှင်မရှိပါ။";host.append(e);return}
-items.forEach(([id,m])=>{const row=document.createElement("div");row.className="movie";const im=document.createElement("img");im.src=m.poster||"";im.alt="";im.onerror=()=>im.removeAttribute("src");const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=m.title||"အမည်မရှိ";const meta=document.createElement("small");meta.textContent=[m.type==="reel"?"Reel":"Movie",m.genre,m.year,m.duration].filter(Boolean).join(" · ");const vid=document.createElement("small");vid.textContent=m.video?"Video URL ပါဝင်သည်":"Video URL မရှိ";info.append(title,meta,vid);const actions=document.createElement("div");actions.className="movie-actions";const eb=document.createElement("button");eb.className="secondary small";eb.textContent="ပြင်";eb.onclick=()=>editMovie(id,m);const dbtn=document.createElement("button");dbtn.className="danger small";dbtn.textContent="ဖျက်";dbtn.onclick=()=>delMovie(id,m.title||"ဒီရုပ်ရှင်");actions.append(eb,dbtn);row.append(im,info,actions);host.append(row)})}
-async function save(){try{config();const m={};fields.forEach(k=>m[k]=$(k).value.trim());if(!m.title)throw Error("ရုပ်ရှင်အမည် ထည့်ပါ။");if(!$("cat").value)throw Error("အမျိုးအစား (Category) ရွေးပါ။");if(!m.poster)throw Error("Poster URL ထည့်ပါ။");if(!m.video)throw Error("Video URL ထည့်ပါ။");for(const k of ["poster","banner","video"])if(m[k]&&!/^https?:\/\//i.test(m[k]))throw Error(k+" URL မှန်ကန်မှု စစ်ပါ။");
-$("saveBtn").disabled=true;
-if($("typeSel").value==="auto"&&!det.ok&&/^https?:\/\//i.test(m.video))await detect();
-const old=editing&&cache[editing]||{};
-m.created_at=old.created_at||Date.now();
-m.year=String(new Date(m.created_at).getFullYear());
-m.genre=$("cat").value;m.country=COUNTRY[m.genre];
-const sec=getSec();m.duration_sec=sec;m.duration=sec?durText(sec):"";
-m.type=effType();
-if(det.ok&&det.w){m.width=det.w;m.height=det.h}else if(old.width){m.width=old.width;m.height=old.height}
-await req(db(editing),editing?"PUT":"POST",m);const wasEdit=!!editing;clearForm();msg("formMsg",(wasEdit?"ပြင်ဆင်ချက် သိမ်းပြီးပါပြီ။ ":"ရုပ်ရှင်အသစ် သိမ်းပြီးပါပြီ။ ")+"("+(m.type==="reel"?"Reel":"Movie")+" · "+m.genre+")","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
-async function delMovie(id,title){if(!confirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။'))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
+async function load(){await Promise.allSettled([loadBn(),loadUpd(),loadNt(),loadCategories()]);try{$("list").innerHTML='<div class="empty">ရယူနေသည်...</div>';const r=await req(db());cache=Object.fromEntries((r.data||[]).map(m=>[m.id,m]));render();stats()}catch(e){msg("formMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")}}
+async function loadCategories(){const r=await req(api("/api/categories"));categories=r.data||[];const sel=$("cat"),chosen=sel.value;sel.innerHTML='<option value="">— ရွေးပါ —</option>';categories.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=(c.name_en||c.name)+" · "+(c.name_my||"");sel.append(o)});if(categories.some(c=>c.id===chosen))sel.value=chosen}
+function stats(){const a=Object.values(cache);$("total").textContent=a.length;$("videos").textContent=a.filter(x=>x.video).length;$("posters").textContent=a.filter(x=>x.poster).length}
+function render(){const host=$("list");host.textContent="";const q=$("search").value.toLowerCase().trim(),items=Object.entries(cache).filter(([,m])=>(m.title||"").toLowerCase().includes(q));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="အပြာကားမရှိပါ။";host.append(e);return}items.forEach(([id,m])=>{const row=document.createElement("div");row.className="movie";const im=document.createElement("img");im.src=m.poster||"";im.onerror=()=>im.removeAttribute("src");const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=m.title||"အမည်မရှိ";const meta=document.createElement("small");meta.textContent=[m.type==="reel"?"Reel":"Movie",CATEGORY_LABEL[m.category_id]||m.genre,m.year,m.duration].filter(Boolean).join(" · ");const vid=document.createElement("small");vid.textContent=m.video?"Video URL ပါဝင်သည်":"Video URL မရှိ";info.append(title,meta,vid);const actions=document.createElement("div");actions.className="movie-actions";const eb=document.createElement("button");eb.className="secondary small";eb.textContent="ပြင်";eb.onclick=()=>editMovie(id,m);const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=()=>delMovie(id,m.title||"ဒီအပြာကား");actions.append(eb,del);row.append(im,info,actions);host.append(row)})}
+async function save(){try{const m={};fields.forEach(k=>m[k]=$(k).value.trim());if(!m.title)throw Error("အပြာကားအမည် ထည့်ပါ။");if(!$("cat").value)throw Error("အမျိုးအစား ရွေးပါ။");if(!m.poster||!m.video)throw Error("Poster နဲ့ Video URL ထည့်ပါ။");for(const k of ["poster","banner","video"])if(m[k]&&!/^https?:\/\//i.test(m[k]))throw Error(k+" URL မှန်ကန်မှု စစ်ပါ။");$("saveBtn").disabled=true;if($("typeSel").value==="auto"&&!det.ok)await detect();const old=editing&&cache[editing]||{};const sec=getSec();m.category_id=$("cat").value;m.country=COUNTRY[m.category_id]||"International";m.genre=CATEGORY_LABEL[m.category_id];m.duration_sec=sec;m.duration=sec?durText(sec):"";m.type=effType();m.is_active=true;m.is_new=!!old.is_new;m.is_popular=!!old.is_popular;if(det.ok&&det.w){m.width=det.w;m.height=det.h}const was=!!editing;if(was)await req(db(editing),"PUT",m);else await req(db(),"POST",m);clearForm();msg("formMsg",(was?"ပြင်ဆင်ချက်":"အပြာကားအသစ်")+" သိမ်းပြီးပါပြီ။","ok");await load()}catch(e){msg("formMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("saveBtn").disabled=false;$("saveBtn").textContent=editing?"ပြင်ဆင်ချက် သိမ်းမည်":"သိမ်းမည်"}}
+async function editMovie(id,m){editing=id;fields.forEach(k=>$(k).value=m[k]||"");$("cat").value=m.category_id||"";setSec(m.duration_sec||0);$("typeSel").value=m.type||"auto";det={dur:0,w:0,h:0,ok:false};showInfo();setYear();$("formHeading").textContent="အပြာကား ပြင်ဆင်ရန်";$("saveBtn").textContent="ပြင်ဆင်ချက် သိမ်းမည်";previews();selectAdminTab("content");setTimeout(()=>$("editor").scrollIntoView({behavior:"smooth",block:"start"}),60);if(m.video)detect()}
+async function delMovie(id,title){if(!await askConfirm('"'+title+'" ကို အပြီးဖျက်မှာ သေချာပါသလား။',{title:"အပြာကားဖျက်မည်"}))return;try{await req(db(id),"DELETE");if(editing===id)clearForm();await load();msg("formMsg","ဖျက်ပြီးပါပြီ။","ok")}catch(e){msg("formMsg","ဖျက်မရပါ: "+e.message,"err")}}
 function logout(){token="";cache={};clearForm();$("admin").classList.add("hidden");$("loginCard").classList.remove("hidden");$("connection").textContent="အကောင့်ထွက်ပြီး";$("password").value=""}
 $("loginBtn").onclick=login;$("password").onkeydown=e=>{if(e.key==="Enter")login()};$("saveBtn").onclick=save;$("clearBtn").onclick=clearForm;$("refreshBtn").onclick=load;$("search").oninput=render;$("logoutBtn").onclick=logout;["poster","banner"].forEach(id=>$(id).oninput=previews);$("video").onchange=detect;$("detectBtn").onclick=detect;["dh","dm","ds","typeSel"].forEach(i=>$(i).onchange=showInfo);setYear();showInfo();
 
-/* ---------- Banners (Firebase /banners) ---------- */
+/* ---------- Banners (Cloudflare D1 API) ---------- */
 let bnCache={};
 const PLACE={home:"Home",details:"Details",bottom:"အောက်ခြေ",all:"အားလုံး"};
-function bdb(id=""){return API+"/api/admin/banners"+(id?"/"+encodeURIComponent(id):"")}
+function bdb(id=""){return api(id?"/api/admin/banners/"+encodeURIComponent(id):"/api/admin/banners")}
 $("bnImg").oninput=()=>{const u=$("bnImg").value.trim(),im=$("bnPrev");$("bnSize").textContent="Preview · 320×50";im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;$("bnSize").textContent="ပုံအရွယ်: "+w+"×"+h+(Math.abs(w/h-6.4)>0.25?" ⚠️ 320×50 နဲ့မတူပါ (ပုံပျက်နိုင်)":" ✓")};im.onerror=()=>{$("bnSize").textContent="ပုံဖွင့်မရပါ — URL စစ်ပါ"};im.src=u};
-async function loadBn(){try{bnCache=await req(bdb())||{};renderBn()}catch(e){msg("bnMsg","Banner စာရင်းဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ banners ထည့်ထားပါသလား)","err")}}
+async function loadBn(){try{const r=await req(bdb());bnCache=Object.fromEntries((r.data||[]).map(x=>[x.id,x]));renderBn()}catch(e){msg("bnMsg","Banner စာရင်းဖတ်မရပါ: "+e.message,"err")}}
 function renderBn(){const host=$("bnList");host.textContent="";const items=Object.entries(bnCache).sort((a,b)=>(a[1].order||0)-(b[1].order||0));if(!items.length){const e=document.createElement("div");e.className="empty";e.textContent="Banner မရှိသေးပါ။";host.append(e);return}
 items.forEach(([id,b])=>{const row=document.createElement("div");row.className="movie";row.style.flexWrap="wrap";const im=document.createElement("img");if(b.code){im.alt="</>";im.style.cssText="width:160px;height:25px;background:#222;border-radius:4px;color:#aaa;font-size:11px"}else{im.src=b.image||"";im.style.cssText="width:160px;height:25px;object-fit:fill;border-radius:4px"};const info=document.createElement("div");info.className="info";const t=document.createElement("b");t.textContent=(b.active===false?"⛔ ပိတ်ထား · ":"✅ ပြနေ · ")+(PLACE[b.place]||b.place)+" · #"+(b.order||0);const l=document.createElement("small");l.textContent=b.code?"</> ကြော်ငြာကုဒ် ("+b.code.length+" လုံး)":(b.link||"Link မရှိ");info.append(t,l);const act=document.createElement("div");act.className="movie-actions";const tg=document.createElement("button");tg.className="secondary small";tg.textContent=b.active===false?"ဖွင့်":"ပိတ်";tg.onclick=()=>bnPatch(id,{active:b.active===false});const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=()=>bnDel(id);act.append(tg,del);row.append(im,info,act);host.append(row)})}
-async function bnPatch(id,p){try{await req(bdb(id),"PATCH",p);await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}}
-async function bnDel(id){if(!confirm("ဒီ Banner ကို ဖျက်မှာ သေချာပါသလား။"))return;try{await req(bdb(id),"DELETE");await loadBn();msg("bnMsg","ဖျက်ပြီးပါပြီ။","ok")}catch(e){msg("bnMsg","ဖျက်မရပါ: "+e.message,"err")}}
-$("bnAdd").onclick=async()=>{try{const image=$("bnImg").value.trim(),link=$("bnLink").value.trim(),code=$("bnCode").value.trim();if(!code&&!/^https?:\/\//i.test(image))throw Error("ကြော်ငြာကုဒ် ဒါမှမဟုတ် ပုံ URL ထည့်ပါ။");if(code&&!/<\s*(script|iframe|a|img)/i.test(code))throw Error("ကုဒ်မှန်ပုံမပေါ်ပါ (<script> သို့ <iframe> ပါရမယ်)။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("bnAdd").disabled=true;await req(bdb(),"POST",{image,code,link,place:$("bnPlace").value,order:parseInt($("bnOrder").value)||0,active:true,created_at:Date.now()});$("bnImg").value="";$("bnCode").value="";$("bnLink").value="";$("bnPrev").removeAttribute("src");msg("bnMsg","Banner ထည့်ပြီးပါပြီ။","ok");await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("bnAdd").disabled=false}};
+async function bnPatch(id,p){try{await req(bdb(id),"PATCH",{...p,active:p.active});await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}}
+async function bnDel(id){if(!await askConfirm("ဒီ Banner ကို ဖျက်မှာ သေချာပါသလား။",{title:"Banner ဖျက်မည်",icon:"📢"}))return;try{await req(bdb(id),"DELETE");await loadBn();msg("bnMsg","ဖျက်ပြီးပါပြီ။","ok")}catch(e){msg("bnMsg","ဖျက်မရပါ: "+e.message,"err")}}
+$("bnAdd").onclick=async()=>{try{const image=$("bnImg").value.trim(),link=$("bnLink").value.trim(),code=$("bnCode").value.trim();if(!code&&!/^https?:\/\//i.test(image))throw Error("ကြော်ငြာကုဒ် ဒါမှမဟုတ် ပုံ URL ထည့်ပါ။");if(code&&!/<\s*(script|iframe|a|img)/i.test(code))throw Error("ကုဒ်မှန်ပုံမပေါ်ပါ (<script> သို့ <iframe> ပါရမယ်)။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("bnAdd").disabled=true;await req(bdb(),"POST",{image,code,link,place:$("bnPlace").value,order:parseInt($("bnOrder").value)||0,active:true});$("bnImg").value="";$("bnCode").value="";$("bnLink").value="";$("bnPrev").removeAttribute("src");msg("bnMsg","Banner ထည့်ပြီးပါပြီ။","ok");await loadBn()}catch(e){msg("bnMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("bnAdd").disabled=false}};
 
 /* ---------- App update (/config/update) ---------- */
-function cdb(p){if(p==="config/update")return API+"/api/admin/settings/update";if(p==="notifications"||p.startsWith("notifications/"))return API+"/api/admin/notifications"+(p.includes("/")?"/"+encodeURIComponent(p.split("/").pop()):"");return API+"/api/admin/"+p}
-async function loadUpd(){try{const u=await req(cdb("config/update"));if(u){$("upCode").value=u.versionCode||"";$("upName").value=u.versionName||"";$("upUrl").value=u.url||"";$("upMsg").value=u.message||"";$("upForce").checked=!!u.force}}catch(e){msg("upMsgBox","Update ဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ config ထည့်ထားပါသလား)","err")}}
+function cdb(p){return api(p==="config/update"?"/api/admin/settings/update":"/api/admin/"+p)}
+async function loadUpd(){try{const r=await req(cdb("config/update"));const u=r.data;if(u){$("upCode").value=u.versionCode||"";$("upName").value=u.versionName||"";$("upUrl").value=u.url||"";$("upMsg").value=u.message||"";$("upForce").checked=!!u.force}}catch(e){msg("upMsgBox","Update ဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ config ထည့်ထားပါသလား)","err")}}
 $("upSave").onclick=async()=>{try{const vc=parseInt($("upCode").value),url=$("upUrl").value.trim();if(!(vc>0))throw Error("Version Code (ဂဏန်း) ထည့်ပါ။");if(!/^https?:\/\//i.test(url))throw Error("Download Link သည် https:// နဲ့စရပါမယ်။");$("upSave").disabled=true;await req(cdb("config/update"),"PUT",{versionCode:vc,versionName:$("upName").value.trim(),url,message:$("upMsg").value.trim(),force:$("upForce").checked,updated_at:Date.now()});msg("upMsgBox","Update ကြေညာပြီးပါပြီ။ Version Code "+vc+" ထက်နိမ့်တဲ့ App တွေမှာ ပေါ်ပါမယ်။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("upSave").disabled=false}};
-$("upClear").onclick=async()=>{if(!confirm("Update သတိပေးချက်ကို ပိတ်မှာ သေချာပါသလား။"))return;try{await req(cdb("config/update"),"DELETE");["upCode","upName","upUrl","upMsg"].forEach(i=>$(i).value="");$("upForce").checked=false;msg("upMsgBox","ပိတ်ပြီးပါပြီ။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}};
+$("upClear").onclick=async()=>{if(!await askConfirm("Update သတိပေးချက်ကို ပိတ်မှာ သေချာပါသလား။",{title:"Update ပိတ်မည်",ok:"ပိတ်မည်",icon:"⬆️"}))return;try{await req(cdb("config/update"),"DELETE");["upCode","upName","upUrl","upMsg"].forEach(i=>$(i).value="");$("upForce").checked=false;msg("upMsgBox","ပိတ်ပြီးပါပြီ။","ok")}catch(e){msg("upMsgBox","မအောင်မြင်ပါ: "+e.message,"err")}};
 /* ---------- Notifications (/notifications) ---------- */
 let ntCache={};
-async function loadNt(){try{ntCache=await req(cdb("notifications"))||{};renderNt()}catch(e){msg("ntMsg","စာရင်းဖတ်မရပါ: "+e.message+" (Firebase Rules မှာ notifications ထည့်ထားပါသလား)","err")}}
+async function loadNt(){try{const r=await req(cdb("notifications"));ntCache=r.data||{};renderNt()}catch(e){msg("ntMsg","စာရင်းဖတ်မရပါ: "+e.message,"err")}}
 function renderNt(){const host=$("ntList");host.textContent="";const items=Object.entries(ntCache).sort((a,b)=>(b[1].created_at||0)-(a[1].created_at||0)).slice(0,15);items.forEach(([id,n])=>{const row=document.createElement("div");row.className="movie";const info=document.createElement("div");info.className="info";const t=document.createElement("b");t.textContent=n.title||"";const s=document.createElement("small");s.textContent=new Date(n.created_at||0).toLocaleString()+" · "+(n.body||"");info.append(t,s);const del=document.createElement("button");del.className="danger small";del.textContent="ဖျက်";del.onclick=async()=>{try{await req(cdb("notifications/"+encodeURIComponent(id)),"DELETE");await loadNt()}catch(e){msg("ntMsg","ဖျက်မရပါ: "+e.message,"err")}};row.append(info,del);host.append(row)})}
-$("ntSend").onclick=async()=>{try{const title=$("ntTitle").value.trim(),body=$("ntBody").value.trim(),link=$("ntLink").value.trim();if(!title||!body)throw Error("ခေါင်းစဉ်နဲ့ စာသား ထည့်ပါ။");if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");$("ntSend").disabled=true;await req(cdb("notifications"),"POST",{title,body,link,created_at:Date.now()});$("ntTitle").value="";$("ntBody").value="";$("ntLink").value="";msg("ntMsg","ပို့ပြီးပါပြီ။ ၁၅ မိနစ်အတွင်း ဖုန်းတွေမှာ ပေါ်ပါမယ်။","ok");await loadNt()}catch(e){msg("ntMsg","မအောင်မြင်ပါ: "+e.message,"err")}finally{$("ntSend").disabled=false}};
+$("ntSend").onclick=async()=>{
+  try{
+    const title=$("ntTitle").value.trim(),body=$("ntBody").value.trim(),link=$("ntLink").value.trim();
+    if(!title||!body)throw Error("ခေါင်းစဉ်နဲ့ စာသား ထည့်ပါ။");
+    if(link&&!/^https?:\/\//i.test(link))throw Error("Link သည် https:// နဲ့စရပါမယ်။");
+    if(!token)throw Error("Admin အကောင့်ဖြင့် ပြန်ဝင်ပါ။");
+    $("ntSend").disabled=true; msg("ntMsg","အသိပေးချက်ကို Database ထဲ သိမ်းနေသည်...","");
+    const saved=await req(cdb("notifications"),"POST",{title,body,link});
+    $("ntTitle").value="";$("ntBody").value="";$("ntLink").value="";
+    msg("ntMsg","Notification ကို သိမ်းပြီးပါပြီ။ App က polling ဖြင့် ပြန်ဖတ်နိုင်ပါမယ်။","ok");
+    await loadNt();
+  }catch(e){msg("ntMsg","မအောင်မြင်ပါ: "+(e?.message||String(e)),"err")}
+  finally{$("ntSend").disabled=false}
+};
+
+/* Clean admin workspace: show one management area at a time. */
+function selectAdminTab(name){
+  document.querySelectorAll("[data-panel]").forEach(el=>el.classList.toggle("hidden",el.dataset.panel!==name));
+  document.querySelectorAll(".navtabs [data-tab]").forEach(el=>el.classList.toggle("active",el.dataset.tab===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>selectAdminTab(btn.dataset.tab)));
+selectAdminTab("dashboard");
 </script></body></html>
